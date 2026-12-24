@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViMRHP Fashion — Xếp hạng Hữu ích Đa phương thức & XAI</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #7c3aed;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mode-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-pill.preview {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .mode-pill.live {
+      background: var(--green-soft);
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-soft); border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    /* Main Container */
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px 22px 40px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Explorer Layout */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Sidebar Product List */
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      max-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sidebar-head {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-head h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .product-list {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .prod-item {
+      display: flex;
+      gap: 10px;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.14s;
+      align-items: center;
+    }
+    .prod-item:hover { background: var(--surface-soft); border-color: var(--border); }
+    .prod-item.active { background: var(--primary-soft); border-color: #93c5fd; }
+    .prod-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+    }
+    .prod-meta { min-width: 0; flex: 1; }
+    .prod-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.3;
+    }
+    .prod-sub {
+      margin-top: 4px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .mini-tag {
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Product Header */
+    .prod-hero {
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .prod-gallery {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      max-width: 260px;
+    }
+    .prod-gallery img {
+      width: 78px;
+      height: 78px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      cursor: pointer;
+    }
+    .prod-gallery img.selected { border-color: var(--primary); }
+    .prod-hero-info { flex: 1; min-width: 260px; }
+    .prod-hero-info h2 { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
+    .toolbar-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .metric-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f5f3ff;
+      color: #5b21b6;
+      border: 1px solid #ddd6fe;
+    }
+
+    /* Reviews + XAI Split */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1220px) {
+      .workspace-split { grid-template-columns: 1fr; }
+    }
+
+    .review-list-card {
+      padding: 12px;
+      max-height: 760px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rev-card {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.14s;
+      background: var(--surface);
+    }
+    .rev-card:hover { border-color: #94a3b8; }
+    .rev-card.active {
+      border-color: var(--primary);
+      background: #f8fbff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    .rev-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .rank-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #fff;
+    }
+    .score-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .s5 { background: #dcfce7; color: #166534; }
+    .s4 { background: #dbeafe; color: #1e40af; }
+    .s3 { background: #fef9c3; color: #854d0e; }
+    .s2 { background: #ffedd5; color: #9a3412; }
+    .s1 { background: #fee2e2; color: #991b1b; }
+
+    .rev-body-mini {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .rev-body-mini img {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .rev-text-clamp {
+      font-size: 12.5px;
+      color: #334155;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+    .subscore-row {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* XAI Inspector */
+    .xai-panel {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .xai-banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .xai-banner.preview { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .xai-banner.live { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) { .score-grid { grid-template-columns: repeat(2, 1fr); } }
+    .score-box {
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      text-align: center;
+    }
+    .score-box .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .score-box .val { font-size: 22px; font-weight: 800; margin: 2px 0; }
+    .score-box .sub { font-size: 11px; color: var(--muted); }
+
+    .pillar-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .pillar-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Text XAI Highlight */
+    .highlighted-text {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+    }
+    .tok {
+      padding: 1px 4px;
+      border-radius: 5px;
+      margin: 0 1px;
+      display: inline;
+      transition: transform 0.1s;
+    }
+    .tok-pos { background: rgba(22, 163, 74, 0.22); color: #14532d; border-bottom: 2px solid #16a34a; font-weight: 600; }
+    .tok-neg { background: rgba(220, 38, 38, 0.20); color: #7f1d1d; border-bottom: 2px solid #dc2626; font-weight: 600; }
+
+    .bar-list {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 14px;
+    }
+    @media (max-width: 720px) { .bar-list { grid-template-columns: 1fr; } }
+    .bar-item {
+      display: grid;
+      grid-template-columns: 110px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .bar-word { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 9px; background: #f1f5f9; border-radius: 99px; overflow: hidden; }
+    .bar-fill-pos { height: 100%; background: #16a34a; border-radius: 99px; }
+    .bar-fill-neg { height: 100%; background: #dc2626; border-radius: 99px; }
+
+    /* Visual XAI */
+    .vis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .vis-grid { grid-template-columns: 1fr; } }
+    .vis-card {
+      text-align: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .vis-card img, .vis-card canvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      display: block;
+    }
+    .vis-caption { font-size: 12px; font-weight: 600; margin-top: 7px; color: #334155; }
+    .vis-controls {
+      margin-top: 10px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Modality Gate Bar */
+    .gate-bar {
+      height: 28px;
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .gate-text {
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+    .gate-img {
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+
+    details.ref-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
+    details.ref-box summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+    details.ref-box pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      margin: 8px 0 0;
+      color: #334155;
+    }
+
+    /* Tab 2: Architecture & Benchmark */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 960px) { .arch-grid { grid-template-columns: 1fr; } }
+    .arch-card { padding: 18px; }
+    .arch-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    table.bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.bench-table th, table.bench-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.bench-table th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: #334155;
+    }
+    table.bench-table tr.highlight-row {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    /* Tab 3: Sandbox */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .sandbox-grid { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .form-group input[type="text"], .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .preset-btn {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: var(--primary-soft); border-color: #93c5fd; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      display: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">X</div>
+      <div>
+        <h1>ViMRHP Fashion — Xếp hạng Đánh giá Hữu ích & XAI</h1>
+        <p>Học sâu Đa phương thức (MCR + Multi-Task SigLIP ViT + XLM-R) • Giải thích Văn bản, Hình ảnh & Tỷ trọng</p>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="explorer">🏆 Xếp hạng & XAI Sản phẩm</button>
+      <button class="tab-btn" data-tab="benchmark">📊 Mô hình & Benchmark</button>
+      <button class="tab-btn" data-tab="sandbox">🧪 Thử nhập Bình luận mới</button>
+    </nav>
+
+    <div class="topbar-right">
+      <span id="modePill" class="mode-pill preview">⏳ Chế độ Dữ liệu Gốc (Chờ file Colab)</span>
+      <label class="btn btn-primary" for="colabFileInput">📥 Nạp kết quả Colab (.json)</label>
+      <input type="file" id="colabFileInput" accept=".json" style="display:none" />
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: EXPLORER ==================== -->
+    <section id="tab-explorer" class="tab-panel active">
+      <div class="explorer-grid">
+        <aside class="card sidebar">
+          <div class="sidebar-head">
+            <h3>
+              <span>Sản phẩm Thời trang</span>
+              <span id="prodCountBadge" class="mini-tag">...</span>
+            </h3>
+            <input id="prodSearch" class="search-input" type="text" placeholder="Tìm áo khoác, hoodie, giày, đồng hồ..." />
+          </div>
+          <div id="productList" class="product-list"></div>
+        </aside>
+
+        <div>
+          <div id="productHero" class="card prod-hero">
+            <div style="color:var(--muted)">Đang tải dữ liệu sản phẩm ViMRHP Fashion...</div>
+          </div>
+
+          <div class="workspace-split">
+            <div class="card review-list-card" id="reviewList"></div>
+            <div class="card xai-panel" id="xaiPanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ARCHITECTURE & BENCHMARK ==================== -->
+    <section id="tab-benchmark" class="tab-panel">
+      <div class="arch-grid">
+        <div class="card arch-card">
+          <span class="arch-badge" style="background:#f1f5f9;color:#334155">Mô hình 1 — Baseline Bài báo</span>
+          <h3 style="margin:0 0 8px">Text-Only (XLM-RoBERTa)</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 10px">
+            Đại diện nhóm chỉ xử lý văn bản (<i>Text ↔ Text</i> giống BiMPM / MatchPyramid trong ViMRHP). Chỉ đọc <b>Tên SP + Bình luận</b>, bỏ qua toàn bộ hình ảnh.
+          </p>
+          <ul style="font-size:12.5px;padding-left:18px;margin:0;color:#334155">
+            <li>Phát hiện tốt review viết dài hay viết nhận xu.</li>
+            <li><b>Nhược điểm:</b> Mù hoàn toàn trước ảnh khách chụp thật (không biết ảnh rõ hay ảnh spam).</li>
+          </ul>
+        </div>
+
+        <div class="card arch-card">
+          <span class="arch-badge" style="background:#dbeafe;color:#1e40af">Mô hình 2 — Baseline Chuẩn ViMRHP</span>
+          <h3 style="margin:0 0 8px">MCR (ResNet-50 + XLM-R)</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 10px">
+            Kiến trúc <b>Multi-perspective Coherence Reasoning</b> từ bài báo gốc ViMRHP (NLDB 2025). Tính đồng thời 3 góc nhìn tương tác:
+          </p>
+          <ul style="font-size:12.5px;padding-left:18px;margin:0;color:#334155">
+            <li><b>Text ↔ Text:</b> Bình luận có nói đúng sản phẩm?</li>
+            <li><b>Image ↔ Image:</b> Ảnh khách chụp có khớp ảnh SP?</li>
+            <li><b>Text ↔ Image:</b> Ảnh có minh họa đúng chữ viết?</li>
+          </ul>
+        </div>
+
+        <div class="card arch-card" style="border-color:#93c5fd;background:linear-gradient(180deg,#ffffff,#f8fbff)">
+          <span class="arch-badge" style="background:#dcfce7;color:#166534">Mô hình 3 — Đề xuất (Multi-Task + XAI)</span>
+          <h3 style="margin:0 0 8px">Explainable Multi-Task MCR-ViT</h3>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 10px">
+            Nâng cấp lên <b>Siamese SigLIP ViT-B/16</b> + học đa nhiệm đồng thời <b>4 nhãn gốc</b> + <b>Cổng tỷ trọng giải thích được</b>:
+          </p>
+          <ul style="font-size:12.5px;padding-left:18px;margin:0;color:#334155">
+            <li>Dự đoán: <code>KeyAspects</code>, <code>Advice</code>, <code>ImageHelpfulness</code>, <code>Helpfulness_Score</code>.</li>
+            <li><b>3 trụ cột XAI:</b> Integrated Gradients (Chữ) + ViT Patch Occlusion (Ảnh) + Modality Gate (<code>w_text / w_img</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px;margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <div>
+            <h3 style="margin:0">Bảng Kết quả Thực nghiệm trên Tập ViMRHP Fashion-Test (103 SP / 2.132 Review)</h3>
+            <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted)">
+              Thước đo chuẩn bài báo gốc: <b>NDCG@1, NDCG@3, NDCG@5, MAP</b> (xếp hạng trong từng sản phẩm) kèm <b>MAE, Spearman ρ</b>.
+            </p>
+          </div>
+          <label class="btn btn-primary" for="colabFileInput">📥 Nạp vimrhp_xai_demo_export.json từ Colab</label>
+        </div>
+        <div id="benchmarkTableContainer"></div>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <h3 style="margin:0 0 10px">Đánh giá Độ trung thực Giải thích XAI (XAI Faithfulness)</h3>
+        <div id="xaiFaithfulnessContainer" style="font-size:13.5px;color:var(--muted)"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SANDBOX ==================== -->
+    <section id="tab-sandbox" class="tab-panel">
+      <div class="sandbox-grid">
+        <div class="card" style="padding:18px">
+          <h3 style="margin:0 0 6px">🧪 Thử nhập Bình luận Thời trang Mới</h3>
+          <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted)">
+            Nhập thử bình luận + chọn ảnh bất kỳ để xem luồng chấm 3 tiêu chí (<code>KeyAspects</code>, <code>Advice</code>, <code>ImageHelpfulness</code>) và tô màu XAI trực tiếp khi bảo vệ.
+          </p>
+
+          <div class="preset-row">
+            <button class="preset-btn" data-preset="good">⭐ Mẫu Rất hữu ích (5/5)</button>
+            <button class="preset-btn" data-preset="mid">👍 Mẫu Trung bình (3/5)</button>
+            <button class="preset-btn" data-preset="spam">🚫 Mẫu Spam nhận xu (1/5)</button>
+          </div>
+
+          <div class="form-group">
+            <label>Tên sản phẩm Thời trang</label>
+            <input id="sbProdName" type="text" value="Áo khoác gió unisex form rộng chống nắng vải dù 2 lớp" />
+          </div>
+
+          <div class="form-group">
+            <label>Bình luận của khách hàng</label>
+            <textarea id="sbComment" rows="5">Áo form rộng đẹp, chất vải dù 2 lớp dày dặn mát, đường may kỹ không chỉ thừa. Mình cao 1m62 nặng 52kg mặc size L vừa thoải mái, mọi người nên mua đúng size nhé!</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Ảnh khách chụp (tùy chọn tải ảnh thật từ máy)</label>
+            <input id="sbImgInput" type="file" accept="image/*" />
+          </div>
+
+          <button id="sbRunBtn" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">
+            ⚡ Phân tích & Giải thích XAI ngay
+          </button>
+        </div>
+
+        <div class="card xai-panel" id="sandboxResult">
+          <div style="color:var(--muted)">Bấm <b>"Phân tích & Giải thích XAI ngay"</b> để xem kết quả.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ==================== STATE ====================
+    const state = {
+      products: [],
+      filteredProducts: [],
+      currentProduct: null,
+      currentReviewId: null,
+      selectedProdImg: '',
+      sortByHelpful: true,
+      hideSpam: false,
+      heatmapOpacity: 0.45,
+      showBBox: true,
+      colabExport: null,
+    };
+
+    // Vietnamese Fashion Cues for Transparent Preview Mode (before Colab IG weights are uploaded)
+    const POS_ASPECT_CUES = [
+      'chất liệu', 'chất vải', 'vải', 'dày dặn', 'mềm mại', 'mát', 'co giãn', 'cotton', 'linen', 'nỉ', 'thun', 'dù',
+      'form', 'dáng', 'đường may', 'chỉ thừa', 'màu sắc', 'đúng màu', 'đúng mô tả', 'đúng size', 'chuẩn size',
+      'khóa kéo', 'đế', 'êm chân', 'chống nắng', 'chống trượt', 'bền', 'đóng gói', 'logo', 'họa tiết', 'rộng', 'ôm',
+      'ngắn', 'dài', 'mỏng', 'sần sùi', 'rách', 'lỗi', 'hơi rộng', 'hơi chật', 'thoáng', 'nhẹ', 'cao cấp'
+    ];
+    const POS_ADVICE_CUES = [
+      'nên mua', 'đáng mua', 'không nên', 'khuyên', 'tăng size', 'giảm size', 'chọn size', 'phối', 'mọi người nên',
+      'mng nên', 'đừng đặt', 'lưu ý', 'tiền nào của', 'phù hợp', 'ủng hộ', 'nên chọn', 'mặc vừa', 'cao 1m', 'kg mặc'
+    ];
+    const NEG_SPAM_CUES = [
+      'nhận xu', 'lấy xu', 'kiếm xu', 'tính chất minh họa', 'mang tính chất', 'chỉ mang tính', 'kbt', 'không biết',
+      'chưa dùng', 'chưa mặc', 'giao nhanh', 'giao hàng nhanh', 'shipper', 'ok', 'tạm', 'được', '10đ', '5 sao'
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function scoreLabel(s) {
+      const r = Math.round(Number(s));
+      if (r >= 5) return { cls: 's5', txt: 'Rất hữu ích' };
+      if (r === 4) return { cls: 's4', txt: 'Khá hữu ích' };
+      if (r === 3) return { cls: 's3', txt: 'Trung bình' };
+      if (r === 2) return { cls: 's2', txt: 'Ít hữu ích' };
+      return { cls: 's1', txt: 'Rác / Nhận xu' };
+    }
+
+    // ==================== CLIENT-SIDE PREVIEW XAI ====================
+    function heuristicTextTokens(text) {
+      const rawTokens = String(text || '').split(/(\s+)/);
+      const lowerAll = String(text || '').toLowerCase();
+      const words = [];
+
+      // Score individual tokens based on multi-word phrase matches
+      const tokenWeights = new Array(rawTokens.length).fill(0);
+      function markPhrases(phrases, weight) {
+        for (const ph of phrases) {
+          let idx = lowerAll.indexOf(ph);
+          while (idx !== -1) {
+            const end = idx + ph.length;
+            let pos = 0;
+            for (let i = 0; i < rawTokens.length; i++) {
+              const tLen = rawTokens[i].length;
+              if (rawTokens[i].trim() && pos < end && (pos + tLen) > idx) {
+                tokenWeights[i] += weight;
+              }
+              pos += tLen;
+            }
+            idx = lowerAll.indexOf(ph, idx + 1);
+          }
+        }
+      }
+      markPhrases(POS_ASPECT_CUES, 0.75);
+      markPhrases(POS_ADVICE_CUES, 0.95);
+      markPhrases(NEG_SPAM_CUES, -1.0);
+
+      let maxAbs = 0.001;
+      for (const w of tokenWeights) maxAbs = Math.max(maxAbs, Math.abs(w));
+
+      for (let i = 0; i < rawTokens.length; i++) {
+        const w = rawTokens[i];
+        words.push({
+          word: w,
+          isSpace: !w.trim(),
+          norm_score: Number((tokenWeights[i] / maxAbs).toFixed(3)),
+        });
+      }
+      return words;
+    }
+
+    // Jet colormap (0..1 -> [r,g,b])
+    function jetColor(v) {
+      const x = Math.max(0, Math.min(1, v));
+      const r = Math.max(0, Math.min(1, 1.5 - Math.abs(4 * x - 3)));
+      const g = Math.max(0, Math.min(1, 1.5 - Math.abs(4 * x - 2)));
+      const b = Math.max(0, Math.min(1, 1.5 - Math.abs(4 * x - 1)));
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    }
+
+    // Bilinear sample from 2D grid (e.g. 7x7 real ViT Occlusion map)
+    function sampleGrid(grid, u, v) {
+      const H = grid.length;
+      const W = grid[0].length;
+      const gx = Math.max(0, Math.min(W - 1.0001, u * (W - 1)));
+      const gy = Math.max(0, Math.min(H - 1.0001, v * (H - 1)));
+      const x0 = Math.floor(gx), y0 = Math.floor(gy);
+      const x1 = Math.min(W - 1, x0 + 1), y1 = Math.min(H - 1, y0 + 1);
+      const dx = gx - x0, dy = gy - y0;
+      const v00 = grid[y0][x0], v10 = grid[y0][x1];
+      const v01 = grid[y1][x0], v11 = grid[y1][x1];
+      return (v00 * (1 - dx) + v10 * dx) * (1 - dy) + (v01 * (1 - dx) + v11 * dx) * dy;
+    }
+
+    // Compute real visual saliency grid (7x7) from image edge + center-garment contrast when Colab grid isn't loaded yet
+    function computeLocalEdgeSaliency7x7(imgEl) {
+      const S = 112;
+      const tmp = document.createElement('canvas');
+      tmp.width = S; tmp.height = S;
+      const ctx = tmp.getContext('2d');
+      ctx.drawImage(imgEl, 0, 0, S, S);
+      const data = ctx.getImageData(0, 0, S, S).data;
+      const gray = new Float32Array(S * S);
+      for (let i = 0; i < S * S; i++) {
+        gray[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+      }
+      const G = 7;
+      const cell = S / G;
+      const grid = Array.from({ length: G }, () => new Array(G).fill(0));
+      let maxV = 1e-6;
+      for (let gy = 0; gy < G; gy++) {
+        for (let gx = 0; gx < G; gx++) {
+          let sum = 0, cnt = 0;
+          for (let y = Math.floor(gy * cell) + 1; y < Math.floor((gy + 1) * cell) - 1; y++) {
+            for (let x = Math.floor(gx * cell) + 1; x < Math.floor((gx + 1) * cell) - 1; x++) {
+              const dx = Math.abs(gray[y * S + x + 1] - gray[y * S + x - 1]);
+              const dy = Math.abs(gray[(y + 1) * S + x] - gray[(y - 1) * S + x]);
+              sum += dx + dy;
+              cnt++;
+            }
+          }
+          // Gentle center prior for product focus
+          const dist = Math.hypot((gx + 0.5) / G - 0.5, (gy + 0.5) / G - 0.5);
+          const centerW = Math.max(0.35, 1.0 - dist * 0.9);
+          const val = (sum / Math.max(1, cnt)) * centerW;
+          grid[gy][gx] = val;
+          if (val > maxV) maxV = val;
+        }
+      }
+      for (let gy = 0; gy < G; gy++) {
+        for (let gx = 0; gx < G; gx++) {
+          grid[gy][gx] = Number((grid[gy][gx] / maxV).toFixed(4));
+        }
+      }
+      return grid;
+    }
+
+    function drawHeatmapOnCanvas(canvasId, imgSrc, realGrid7x7) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = 256, H = 256;
+      canvas.width = W; canvas.height = H;
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(img, 0, 0, W, H);
+
+        let grid = realGrid7x7;
+        if (!grid) {
+          try { grid = computeLocalEdgeSaliency7x7(img); }
+          catch { return; }
+        }
+
+        const alpha = state.heatmapOpacity;
+        if (alpha > 0.01) {
+          const overlay = ctx.createImageData(W, H);
+          const d = overlay.data;
+          for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+              const val = sampleGrid(grid, x / (W - 1), y / (H - 1));
+              const [r, g, b] = jetColor(val);
+              const idx = (y * W + x) * 4;
+              d[idx] = r;
+              d[idx + 1] = g;
+              d[idx + 2] = b;
+              // Fade low values slightly for cleaner visual readability
+              d[idx + 3] = Math.round(alpha * 255 * Math.min(1, val * 1.25));
+            }
+          }
+          const tmp = document.createElement('canvas');
+          tmp.width = W; tmp.height = H;
+          tmp.getContext('2d').putImageData(overlay, 0, 0);
+          ctx.drawImage(tmp, 0, 0);
+        }
+
+        // Draw ROI bounding box around top-hot region (>= 0.62)
+        if (state.showBBox) {
+          const G = grid.length;
+          let minX = G, minY = G, maxX = -1, maxY = -1;
+          for (let gy = 0; gy < G; gy++) {
+            for (let gx = 0; gx < G; gx++) {
+              if (grid[gy][gx] >= 0.62) {
+                minX = Math.min(minX, gx); minY = Math.min(minY, gy);
+                maxX = Math.max(maxX, gx); maxY = Math.max(maxY, gy);
+              }
+            }
+          }
+          if (maxX >= minX) {
+            const cw = W / G, ch = H / G;
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(minX * cw + 2, minY * ch + 2, (maxX - minX + 1) * cw - 4, (maxY - minY + 1) * ch - 4);
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.88)';
+            ctx.fillRect(minX * cw + 2, Math.max(2, minY * ch - 18), 116, 18);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 11px Segoe UI, sans-serif';
+            ctx.fillText(realGrid7x7 ? 'ViT Occlusion ROI' : 'Vùng tập trung', minX * cw + 7, Math.max(14, minY * ch - 5));
+          }
+        }
+      };
+      img.src = imgSrc;
+    }
+
+    // ==================== RANKING METRICS (NDCG) ====================
+    function dcgAtK(rels, k) {
+      let s = 0;
+      for (let i = 0; i < Math.min(k, rels.length); i++) {
+        s += (Math.pow(2, rels[i]) - 1) / Math.log2(i + 2);
+      }
+      return s;
+    }
+    function ndcgAtK(yTrue, yPred, k) {
+      const idx = yPred.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+      const sortedTrue = idx.map(i => yTrue[i]);
+      const ideal = [...yTrue].sort((a, b) => b - a);
+      const idcg = dcgAtK(ideal, k);
+      return idcg > 0 ? dcgAtK(sortedTrue, k) / idcg : 1;
+    }
+
+    // ==================== RENDER PRODUCT SIDEBAR ====================
+    function renderProductList() {
+      const list = document.getElementById('productList');
+      const prods = state.filteredProducts;
+      document.getElementById('prodCountBadge').textContent = `${prods.length} SP`;
+
+      const colabRevs = state.colabExport?.reviews || {};
+      list.innerHTML = prods.map((p) => {
+        const active = state.currentProduct && state.currentProduct.product_id === p.product_id;
+        const hasColab = Object.values(colabRevs).some(x => String(x.product_id) === String(p.product_id));
+        return `
+          <div class="prod-item ${active ? 'active' : ''}" data-pid="${p.product_id}">
+            <img class="prod-thumb" src="/images/${encodeURI(p.thumbnail)}" loading="lazy" />
+            <div class="prod-meta">
+              <div class="prod-name">${escapeHtml(p.product_name)}</div>
+              <div class="prod-sub">
+                <span class="mini-tag">${p.n_reviews} review</span>
+                <span class="mini-tag">Điểm ${p.min_score}–${p.max_score}</span>
+                ${hasColab ? '<span class="mini-tag" style="background:#dcfce7;color:#166534">✓ Colab XAI</span>' : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.prod-item').forEach((el) => {
+        el.onclick = () => loadProduct(el.dataset.pid);
+      });
+    }
+
+    async function loadProduct(pid) {
+      const res = await fetch(`/api/product/${pid}`);
+      const prod = await res.json();
+      state.currentProduct = prod;
+      state.selectedProdImg = prod.thumbnail;
+      renderProductList();
+      renderProductWorkspace();
+    }
+
+    function getReviewColab(rev) {
+      return state.colabExport?.reviews?.[rev.comment_id] || null;
+    }
+
+    function getSortedReviews() {
+      if (!state.currentProduct) return [];
+      let revs = [...state.currentProduct.reviews];
+      if (state.hideSpam) {
+        revs = revs.filter((r) => {
+          const cx = getReviewColab(r);
+          const sc = cx ? cx.pred_m3_proposed : r.helpfulness;
+          return sc > 2.2;
+        });
+      }
+      if (state.sortByHelpful) {
+        revs.sort((a, b) => {
+          const ca = getReviewColab(a), cb = getReviewColab(b);
+          const sa = ca ? ca.pred_m3_proposed : (a.helpfulness + 0.01 * (a.key_aspects + a.advice + a.img_helpfulness));
+          const sb = cb ? cb.pred_m3_proposed : (b.helpfulness + 0.01 * (b.key_aspects + b.advice + b.img_helpfulness));
+          return sb - sa;
+        });
+      }
+      return revs;
+    }
+
+    function renderProductWorkspace() {
+      const prod = state.currentProduct;
+      if (!prod) return;
+      const revs = getSortedReviews();
+      if (!revs.find(r => r.comment_id === state.currentReviewId)) {
+        state.currentReviewId = revs[0]?.comment_id || null;
+      }
+
+      // Compute per-product NDCG@3 if Colab predictions exist for this product
+      let ndcgBadge = '';
+      const allRevs = prod.reviews;
+      const hasAllColab = allRevs.length >= 2 && allRevs.every(r => Boolean(getReviewColab(r)));
+      if (hasAllColab) {
+        const yt = allRevs.map(r => r.helpfulness);
+        const yp = allRevs.map(r => getReviewColab(r).pred_m3_proposed);
+        const n3 = ndcgAtK(yt, yp, 3).toFixed(3);
+        const n5 = ndcgAtK(yt, yp, 5).toFixed(3);
+        ndcgBadge = `<span class="metric-chip">Model 3 trên SP này: NDCG@3 = ${n3} | NDCG@5 = ${n5}</span>`;
+      }
+
+      const hero = document.getElementById('productHero');
+      hero.innerHTML = `
+        <div class="prod-gallery">
+          ${prod.product_images.map((img) => `
+            <img src="/images/${encodeURI(img)}" class="${img === state.selectedProdImg ? 'selected' : ''}" data-img="${img}" title="Ảnh quảng cáo sản phẩm" />
+          `).join('')}
+        </div>
+        <div class="prod-hero-info">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+            <span class="mini-tag" style="background:#eff6ff;color:#1d4ed8">${escapeHtml(prod.sub_category)}</span>
+            <span class="mini-tag">ProductId: ${prod.product_id}</span>
+            <span class="mini-tag">${prod.reviews.length} đánh giá có ảnh</span>
+          </div>
+          <h2>${escapeHtml(prod.product_name)}</h2>
+          <div class="toolbar-row">
+            <label class="switch-label">
+              <input type="checkbox" id="chkSortHelpful" ${state.sortByHelpful ? 'checked' : ''} />
+              🏆 Xếp hạng theo Độ hữu ích (Hữu ích nhất lên đầu)
+            </label>
+            <label class="switch-label">
+              <input type="checkbox" id="chkHideSpam" ${state.hideSpam ? 'checked' : ''} />
+              🛡️ Ẩn bình luận rác / nhận xu (≤ 2/5)
+            </label>
+            ${ndcgBadge}
+          </div>
+        </div>
+      `;
+
+      hero.querySelectorAll('.prod-gallery img').forEach((im) => {
+        im.onclick = () => {
+          state.selectedProdImg = im.dataset.img;
+          renderProductWorkspace();
+        };
+      });
+      document.getElementById('chkSortHelpful').onchange = (e) => {
+        state.sortByHelpful = e.target.checked;
+        renderProductWorkspace();
+      };
+      document.getElementById('chkHideSpam').onchange = (e) => {
+        state.hideSpam = e.target.checked;
+        renderProductWorkspace();
+      };
+
+      // Render Review List
+      const revListEl = document.getElementById('reviewList');
+      if (revs.length === 0) {
+        revListEl.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted)">Không còn bình luận nào sau khi lọc spam.</div>';
+        document.getElementById('xaiPanel').innerHTML = '';
+        return;
+      }
+
+      revListEl.innerHTML = revs.map((r, idx) => {
+        const cx = getReviewColab(r);
+        const dispScore = cx ? cx.pred_m3_proposed : r.helpfulness;
+        const sl = scoreLabel(dispScore);
+        const active = r.comment_id === state.currentReviewId;
+        return `
+          <div class="rev-card ${active ? 'active' : ''}" data-cid="${r.comment_id}">
+            <div class="rev-card-top">
+              <span class="rank-badge">#${idx + 1}</span>
+              <span class="score-pill ${sl.cls}">
+                ${cx ? `AI: ${cx.pred_m3_proposed.toFixed(2)}/5` : `Gốc: ${r.helpfulness}/5`} • ${sl.txt}
+              </span>
+            </div>
+            <div class="rev-body-mini">
+              <img src="/images/${encodeURI(r.rev_img)}" loading="lazy" />
+              <div class="rev-text-clamp">${escapeHtml(r.comment)}</div>
+            </div>
+            <div class="subscore-row">
+              <span class="mini-tag">★ ${r.rating} sao</span>
+              <span class="mini-tag">KA: ${r.key_aspects}/5</span>
+              <span class="mini-tag">Advice: ${r.advice}/5</span>
+              <span class="mini-tag">Img: ${r.img_helpfulness}/5</span>
+              ${cx ? `<span class="mini-tag" style="background:#dcfce7;color:#166534">True: ${r.helpfulness}/5</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      revListEl.querySelectorAll('.rev-card').forEach((card) => {
+        card.onclick = () => {
+          state.currentReviewId = card.dataset.cid;
+          renderProductWorkspace();
+        };
+      });
+
+      const activeRev = revs.find(r => r.comment_id === state.currentReviewId) || revs[0];
+      renderXaiInspector(activeRev);
+    }
+
+    function renderXaiInspector(rev) {
+      const panel = document.getElementById('xaiPanel');
+      if (!rev) return;
+      const cx = getReviewColab(rev);
+      const isLive = Boolean(cx);
+
+      // 1. Modality Gate percentages
+      let wTextPct, wImgPct;
+      if (isLive) {
+        wTextPct = Math.round(cx.w_text * 100);
+        wImgPct = 100 - wTextPct;
+      } else {
+        // Transparent proportional breakdown from the 3 official ViMRHP sub-scores (Text = KA + Advice vs Image = ImgHelp)
+        const txtPart = rev.key_aspects + rev.advice;
+        const imgPart = rev.img_helpfulness;
+        wTextPct = Math.round((txtPart / Math.max(1, txtPart + imgPart)) * 100);
+        wImgPct = 100 - wTextPct;
+      }
+
+      // 2. Text XAI Tokens
+      let htmlTokens = '';
+      let topWords = [];
+      if (isLive && Array.isArray(cx.text_xai_words) && cx.text_xai_words.length) {
+        htmlTokens = cx.text_xai_words.map((w) => {
+          const s = w.norm_score;
+          if (s >= 0.22) return `<span class="tok tok-pos" title="IG: +${s}">${escapeHtml(w.word)}</span> `;
+          if (s <= -0.22) return `<span class="tok tok-neg" title="IG: ${s}">${escapeHtml(w.word)}</span> `;
+          return `${escapeHtml(w.word)} `;
+        }).join('');
+        topWords = [...cx.text_xai_words].sort((a, b) => Math.abs(b.norm_score) - Math.abs(a.norm_score)).slice(0, 8);
+      } else {
+        const toks = heuristicTextTokens(rev.comment);
+        htmlTokens = toks.map((w) => {
+          if (w.isSpace) return w.word;
+          if (w.norm_score >= 0.25) return `<span class="tok tok-pos" title="Từ khóa tăng hữu ích (+${w.norm_score})">${escapeHtml(w.word)}</span>`;
+          if (w.norm_score <= -0.25) return `<span class="tok tok-neg" title="Từ khóa spam/giảm hữu ích (${w.norm_score})">${escapeHtml(w.word)}</span>`;
+          return escapeHtml(w.word);
+        }).join('');
+        const dedup = new Map();
+        for (const w of toks) {
+          if (!w.isSpace && Math.abs(w.norm_score) >= 0.25) {
+            const key = w.word.toLowerCase().replace(/[.,!?:;()]/g, '');
+            if (key && !dedup.has(key)) dedup.set(key, { word: key, norm_score: w.norm_score });
+          }
+        }
+        topWords = Array.from(dedup.values()).sort((a, b) => Math.abs(b.norm_score) - Math.abs(a.norm_score)).slice(0, 8);
+      }
+
+      const sl = scoreLabel(isLive ? cx.pred_m3_proposed : rev.helpfulness);
+
+      panel.innerHTML = `
+        <div class="xai-banner ${isLive ? 'live' : 'preview'}">
+          <div>
+            ${isLive
+              ? `<b>🟢 Đang hiển thị XAI THẬT từ Mô hình Multi-Task MCR-ViT (Colab)</b> — Integrated Gradients + ViT Occlusion + Modality Gate`
+              : `<b>🟡 Chế độ Xem trước Dữ liệu Gốc ViMRHP</b> — Hiển thị 4 nhãn chuẩn người duyệt + mô phỏng trực quan XAI. Chạy Notebook 04 trên Colab rồi bấm <b>"Nạp kết quả Colab (.json)"</b> để bật trọng số IG & ViT Occlusion thật!`
+            }
+          </div>
+          <span class="score-pill ${sl.cls}">${sl.txt}</span>
+        </div>
+
+        <div class="score-grid">
+          <div class="score-box" style="background:#eff6ff;border-color:#bfdbfe">
+            <div class="lbl">Helpfulness Tổng</div>
+            <div class="val" style="color:#1d4ed8">${isLive ? cx.pred_m3_proposed.toFixed(2) : rev.helpfulness} <span style="font-size:13px">/ 5</span></div>
+            <div class="sub">${isLive ? `Nhãn gốc: ${rev.helpfulness}/5 | MCR: ${cx.pred_m2_mcr.toFixed(2)}` : 'Điểm chuẩn ViMRHP'}</div>
+          </div>
+          <div class="score-box">
+            <div class="lbl">KeyAspects (Khía cạnh)</div>
+            <div class="val">${isLive ? cx.pred_key_aspects.toFixed(2) : rev.key_aspects} <span style="font-size:13px">/ 5</span></div>
+            <div class="sub">${isLive ? `Gốc: ${rev.key_aspects}/5` : 'Nhánh Văn bản'}</div>
+          </div>
+          <div class="score-box">
+            <div class="lbl">Decision Advice (Lời khuyên)</div>
+            <div class="val">${isLive ? cx.pred_advice.toFixed(2) : rev.advice} <span style="font-size:13px">/ 5</span></div>
+            <div class="sub">${isLive ? `Gốc: ${rev.advice}/5` : 'Nhánh Văn bản'}</div>
+          </div>
+          <div class="score-box">
+            <div class="lbl">ImageHelpfulness (Ảnh)</div>
+            <div class="val" style="color:#7c3aed">${isLive ? cx.pred_img_help.toFixed(2) : rev.img_helpfulness} <span style="font-size:13px">/ 5</span></div>
+            <div class="sub">${isLive ? `Gốc: ${rev.img_helpfulness}/5` : 'Nhánh Hình ảnh'}</div>
+          </div>
+        </div>
+
+        <!-- PILLAR 3: MODALITY GATE -->
+        <div class="pillar-box">
+          <div class="pillar-title">
+            <span>⚖️ Trụ cột 3 — XAI Tỷ trọng Phương thức (Modality Contribution Gate)</span>
+            ${isLive ? `<span class="mini-tag">Cosine(Ảnh SP, Ảnh Khách) = ${cx.cos_sim.toFixed(3)}</span>` : '<span class="mini-tag">Tỷ trọng theo 3 tiêu chí gốc (2 tiêu chí Chữ vs 1 tiêu chí Ảnh)</span>'}
+          </div>
+          <div class="gate-bar">
+            <div class="gate-text" style="width:${wTextPct}%">📝 Văn bản: ${wTextPct}%</div>
+            <div class="gate-img" style="width:${wImgPct}%">🖼️ Hình ảnh: ${wImgPct}%</div>
+          </div>
+        </div>
+
+        <!-- PILLAR 1: TEXT XAI -->
+        <div class="pillar-box">
+          <div class="pillar-title">
+            <span>📝 Trụ cột 1 — XAI Văn bản (${isLive ? 'Captum Layer Integrated Gradients' : 'Trích xuất từ khóa Thời trang & Spam'})</span>
+            <span style="font-size:11.5px;color:var(--muted)">
+              <span class="tok tok-pos">Xanh = Tăng hữu ích</span> &nbsp;
+              <span class="tok tok-neg">Đỏ = Kéo điểm xuống / Spam</span>
+            </span>
+          </div>
+          <div class="highlighted-text">${htmlTokens}</div>
+          ${topWords.length ? `
+            <div class="bar-list">
+              ${topWords.map((w) => {
+                const pos = w.norm_score >= 0;
+                const pct = Math.min(100, Math.round(Math.abs(w.norm_score) * 100));
+                return `
+                  <div class="bar-item">
+                    <span class="bar-word" title="${escapeHtml(w.word)}">${escapeHtml(w.word)}</span>
+                    <div class="bar-track"><div class="${pos ? 'bar-fill-pos' : 'bar-fill-neg'}" style="width:${pct}%"></div></div>
+                    <span style="font-weight:700;color:${pos ? '#16a34a' : '#dc2626'}">${pos ? '+' : ''}${w.norm_score.toFixed(2)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<div style="margin-top:8px;font-size:12px;color:var(--muted)">Bình luận ngắn / trung tính, không nổi bật từ khóa mạnh.</div>'}
+
+          ${rev.response ? `
+            <details class="ref-box">
+              <summary>📖 Xem phân tích lý do gốc (Response) trong bộ dữ liệu ViMRHP</summary>
+              <pre>${escapeHtml(rev.response)}</pre>
+            </details>
+          ` : ''}
+        </div>
+
+        <!-- PILLAR 2: VISUAL XAI -->
+        <div class="pillar-box">
+          <div class="pillar-title">
+            <span>🖼️ Trụ cột 2 — XAI Hình ảnh (${isLive ? 'ViT Patch Occlusion Sensitivity 7×7' : 'Bản đồ Saliency Preview — Nạp Colab để xem ViT Occlusion thật'})</span>
+          </div>
+          <div class="vis-grid">
+            <div class="vis-card">
+              <img src="/images/${encodeURI(state.selectedProdImg || rev.prod_img)}" />
+              <div class="vis-caption">Ảnh Quảng cáo Sản phẩm</div>
+            </div>
+            <div class="vis-card">
+              <img src="/images/${encodeURI(rev.rev_img)}" />
+              <div class="vis-caption">Ảnh thật khách chụp (ImgHelp: ${rev.img_helpfulness}/5)</div>
+            </div>
+            <div class="vis-card">
+              <canvas id="xaiVisualCanvas"></canvas>
+              <div class="vis-caption" style="color:#b91c1c">Bản đồ nhiệt XAI + Khung ROI</div>
+            </div>
+          </div>
+          <div class="vis-controls">
+            <label>Độ đậm Heatmap: <input type="range" id="rngOpacity" min="0" max="85" value="${Math.round(state.heatmapOpacity * 100)}" /> <b id="lblOpacity">${Math.round(state.heatmapOpacity * 100)}%</b></label>
+            <label style="cursor:pointer"><input type="checkbox" id="chkBBox" ${state.showBBox ? 'checked' : ''} /> Hiện khung khoanh vùng ROI</label>
+          </div>
+        </div>
+      `;
+
+      const revImgUrl = `/images/${encodeURI(rev.rev_img)}`;
+      const realGrid = isLive ? cx.visual_heatmap_7x7 : null;
+      drawHeatmapOnCanvas('xaiVisualCanvas', revImgUrl, realGrid);
+
+      document.getElementById('rngOpacity').oninput = (e) => {
+        state.heatmapOpacity = Number(e.target.value) / 100;
+        document.getElementById('lblOpacity').textContent = `${e.target.value}%`;
+        drawHeatmapOnCanvas('xaiVisualCanvas', revImgUrl, realGrid);
+      };
+      document.getElementById('chkBBox').onchange = (e) => {
+        state.showBBox = e.target.checked;
+        drawHeatmapOnCanvas('xaiVisualCanvas', revImgUrl, realGrid);
+      };
+    }
+
+    // ==================== TAB 2: BENCHMARK ====================
+    function renderBenchmarkTab() {
+      const box = document.getElementById('benchmarkTableContainer');
+      const faith = document.getElementById('xaiFaithfulnessContainer');
+
+      if (!state.colabExport || !Array.isArray(state.colabExport.benchmark)) {
+        box.innerHTML = `
+          <div style="padding:18px;border-radius:11px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:13.5px">
+            <b>Chưa có số liệu huấn luyện từ Google Colab.</b><br/>
+            Để đảm bảo tính trung thực khoa học (không hiển thị số liệu giả lập), bảng này sẽ tự động cập nhật ngay khi bạn chạy xong notebook
+            <code>notebooks/04_vimrhp_fashion_helpfulness_xai_colab.ipynb</code> trên Colab T4 GPU và bấm <b>"📥 Nạp kết quả Colab (.json)"</b> ở góc trên bên phải.
+          </div>
+          <table class="bench-table" style="margin-top:12px;opacity:0.75">
+            <thead>
+              <tr>
+                <th>Mô hình</th><th>NDCG@1</th><th>NDCG@3</th><th>NDCG@5</th><th>MAP</th><th>MAE</th><th>Spearman ρ</th><th>Acc (±1)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Text-Only (XLM-R)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>2. MCR Paper Baseline (ResNet-50)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr class="highlight-row"><td>3. Proposed Multi-Task MCR-ViT</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        `;
+        faith.innerHTML = 'Chờ nạp <code>vimrhp_xai_demo_export.json</code> để hiển thị <b>Text Comprehensiveness / Sufficiency</b> và <b>Visual Deletion AUC (XAI vs Random)</b>.';
+        return;
+      }
+
+      const rows = state.colabExport.benchmark;
+      box.innerHTML = `
+        <table class="bench-table">
+          <thead>
+            <tr>
+              <th>Mô hình</th><th>NDCG@1 ↑</th><th>NDCG@3 ↑</th><th>NDCG@5 ↑</th><th>MAP ↑</th><th>MAE ↓</th><th>Spearman ρ ↑</th><th>Acc (±1) ↑</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => `
+              <tr class="${i === rows.length - 1 ? 'highlight-row' : ''}">
+                <td>${escapeHtml(r.Model)}</td>
+                <td>${r['NDCG@1'] ?? '—'}</td>
+                <td>${r['NDCG@3'] ?? '—'}</td>
+                <td>${r['NDCG@5'] ?? '—'}</td>
+                <td>${r['MAP'] ?? '—'}</td>
+                <td>${r['MAE'] ?? '—'}</td>
+                <td>${r['Spearman'] ?? '—'}</td>
+                <td>${r['Acc_Within1'] != null ? (r['Acc_Within1'] * 100).toFixed(1) + '%' : '—'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      const xf = state.colabExport.meta?.xai_faithfulness;
+      if (xf) {
+        faith.innerHTML = `
+          <div class="score-grid">
+            <div class="score-box"><div class="lbl">Text Comprehensiveness ↑</div><div class="val" style="color:#16a34a">${xf.text_comprehensiveness}</div><div class="sub">Che top 20% từ IG</div></div>
+            <div class="score-box"><div class="lbl">Text Sufficiency ↓</div><div class="val" style="color:#2563eb">${xf.text_sufficiency}</div><div class="sub">Giữ lại top 20% từ IG</div></div>
+            <div class="score-box"><div class="lbl">Visual Deletion AUC (XAI) ↓</div><div class="val" style="color:#dc2626">${xf.visual_deletion_auc_xai}</div><div class="sub">Che theo ViT Occlusion</div></div>
+            <div class="score-box"><div class="lbl">Visual Deletion AUC (Random)</div><div class="val" style="color:#64748b">${xf.visual_deletion_auc_random}</div><div class="sub">Che ngẫu nhiên đối chứng</div></div>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== TAB 3: SANDBOX ====================
+    let sbImageDataUrl = '';
+    const PRESETS = {
+      good: {
+        prod: 'Áo khoác gió unisex form rộng chống nắng vải dù 2 lớp',
+        cmt: 'Áo form rộng đẹp, chất vải dù 2 lớp dày dặn mát, đường may kỹ không chỉ thừa. Mình cao 1m62 nặng 52kg mặc size L vừa thoải mái, mọi người nên mua đúng size nhé!'
+      },
+      mid: {
+        prod: 'Áo thun unisex cổ tròn cotton dáng rộng',
+        cmt: 'Áo đẹp, vải ổn so với giá tiền, giao hàng khá nhanh. Shop đóng gói cẩn thận, đáng mua.'
+      },
+      spam: {
+        prod: 'Quần jean ống rộng nữ lưng cao tôn dáng',
+        cmt: 'Đúng với mô tả: có. Chất liệu: kbt. Giao hàng nhanh. Lưu ý hình ảnh chỉ mang tính chất nhận xu thôi nhé!'
+      }
+    };
+
+    function runSandbox() {
+      const cmt = document.getElementById('sbComment').value.trim();
+      const toks = heuristicTextTokens(cmt);
+      const low = cmt.toLowerCase();
+
+      const aspectHits = POS_ASPECT_CUES.filter(c => low.includes(c)).length;
+      const adviceHits = POS_ADVICE_CUES.filter(c => low.includes(c)).length;
+      const spamHits = NEG_SPAM_CUES.filter(c => low.includes(c)).length;
+
+      const ka = Math.max(1, Math.min(5, Math.round(1.5 + aspectHits * 0.7 - spamHits * 0.6)));
+      const adv = Math.max(1, Math.min(5, Math.round(1.5 + adviceHits * 1.1 - spamHits * 0.7)));
+      const imgH = sbImageDataUrl ? (spamHits > 0 ? 1 : 4) : 1;
+      const overall = Number(((ka + adv + imgH) / 3).toFixed(2));
+      const sl = scoreLabel(overall);
+
+      const htmlTok = toks.map((w) => {
+        if (w.isSpace) return w.word;
+        if (w.norm_score >= 0.25) return `<span class="tok tok-pos">${escapeHtml(w.word)}</span>`;
+        if (w.norm_score <= -0.25) return `<span class="tok tok-neg">${escapeHtml(w.word)}</span>`;
+        return escapeHtml(w.word);
+      }).join('');
+
+      const wTxt = Math.round(((ka + adv) / (ka + adv + imgH)) * 100);
+      const wImg = 100 - wTxt;
+
+      const resEl = document.getElementById('sandboxResult');
+      resEl.innerHTML = `
+        <div class="xai-banner preview">
+          <span><b>🧪 Chế độ Mô phỏng Nhanh trên trình duyệt</b> — minh họa cơ chế chấm 3 tiêu chí & tô màu XAI theo thời gian thực.</span>
+          <span class="score-pill ${sl.cls}">${overall}/5 • ${sl.txt}</span>
+        </div>
+        <div class="score-grid">
+          <div class="score-box" style="background:#eff6ff"><div class="lbl">Helpfulness Tổng</div><div class="val" style="color:#1d4ed8">${overall} / 5</div></div>
+          <div class="score-box"><div class="lbl">KeyAspects</div><div class="val">${ka} / 5</div><div class="sub">${aspectHits} khía cạnh</div></div>
+          <div class="score-box"><div class="lbl">Decision Advice</div><div class="val">${adv} / 5</div><div class="sub">${adviceHits} lời khuyên</div></div>
+          <div class="score-box"><div class="lbl">ImageHelpfulness</div><div class="val" style="color:#7c3aed">${imgH} / 5</div><div class="sub">${sbImageDataUrl ? 'Có ảnh đính kèm' : 'Chưa tải ảnh'}</div></div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-title"><span>⚖️ Tỷ trọng đóng góp Văn bản vs Hình ảnh</span></div>
+          <div class="gate-bar">
+            <div class="gate-text" style="width:${wTxt}%">📝 Văn bản: ${wTxt}%</div>
+            <div class="gate-img" style="width:${wImg}%">🖼️ Hình ảnh: ${wImg}%</div>
+          </div>
+        </div>
+        <div class="pillar-box">
+          <div class="pillar-title"><span>📝 Highlight XAI Văn bản</span></div>
+          <div class="highlighted-text">${htmlTok}</div>
+        </div>
+        ${sbImageDataUrl ? `
+          <div class="pillar-box">
+            <div class="pillar-title"><span>🖼️ Preview Visual XAI trên ảnh bạn vừa tải</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px">
+              <div class="vis-card"><img src="${sbImageDataUrl}" /><div class="vis-caption">Ảnh gốc bạn tải lên</div></div>
+              <div class="vis-card"><canvas id="sbCanvas"></canvas><div class="vis-caption" style="color:#b91c1c">Heatmap Saliency + ROI</div></div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+      if (sbImageDataUrl) drawHeatmapOnCanvas('sbCanvas', sbImageDataUrl, null);
+    }
+
+    // ==================== BOOTSTRAP & EVENTS ====================
+    function updateModeUI() {
+      const pill = document.getElementById('modePill');
+      if (state.colabExport) {
+        pill.className = 'mode-pill live';
+        pill.textContent = `🟢 Đã nạp XAI Thật từ Colab (${Object.keys(state.colabExport.reviews || {}).length} review)`;
+      } else {
+        pill.className = 'mode-pill preview';
+        pill.textContent = '🟡 Chế độ Dữ liệu Gốc ViMRHP (Chờ file Colab)';
+      }
+      renderBenchmarkTab();
+      renderProductList();
+      if (state.currentProduct) renderProductWorkspace();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      };
+    });
+
+    document.getElementById('prodSearch').oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      state.filteredProducts = state.products.filter(p =>
+        p.product_name.toLowerCase().includes(q) || p.sub_category.toLowerCase().includes(q)
+      );
+      renderProductList();
+    };
+
+    document.getElementById('colabFileInput').onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const txt = await f.text();
+        const res = await fetch('/api/colab-export', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: txt,
+        });
+        const j = await res.json();
+        if (!res.ok) throw new Error(j.error || 'Upload lỗi');
+        state.colabExport = JSON.parse(txt);
+        updateModeUI();
+        showToast(`✅ Đã nạp thành công XAI thật từ Colab (${j.reviews_count} reviews)!`);
+      } catch (err) {
+        showToast('❌ ' + err.message);
+      }
+      e.target.value = '';
+    };
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.onclick = () => {
+        const p = PRESETS[btn.dataset.preset];
+        document.getElementById('sbProdName').value = p.prod;
+        document.getElementById('sbComment').value = p.cmt;
+        runSandbox();
+      };
+    });
+    document.getElementById('sbImgInput').onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => { sbImageDataUrl = reader.result; runSandbox(); };
+      reader.readAsDataURL(f);
+    };
+    document.getElementById('sbRunBtn').onclick = runSandbox;
+
+    async function init() {
+      const [pRes, cRes] = await Promise.all([
+        fetch('/api/products').then(r => r.json()),
+        fetch('/api/colab-export').then(r => r.json()),
+      ]);
+      state.products = pRes.products || [];
+      state.filteredProducts = [...state.products];
+      if (cRes.loaded && cRes.data) state.colabExport = cRes.data;
+      updateModeUI();
+      if (state.products.length > 0) {
+        await loadProduct(state.products[0].product_id);
+      }
+      runSandbox();
+    }
+    init();
+  </script>
+</body>
+</html>
