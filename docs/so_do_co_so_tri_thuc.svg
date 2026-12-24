@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="960" fill="url(#bgGrad)"/>
+
+  <!-- Title Banner -->
+  <rect x="30" y="20" width="1380" height="76" rx="14" fill="url(#headerGrad)" filter="url(#shadow)"/>
+  <text x="720" y="53" text-anchor="middle" fill="#FFFFFF" font-size="23" font-weight="700">
+    KIẾN TRÚC CƠ SỞ TRI THỨC &amp; HỆ THỐNG PHÁT HIỆN KHÔNG NHẤT QUÁN ĐA PHƯƠNG THỨC + XAI
+  </text>
+  <text x="720" y="80" text-anchor="middle" fill="#DBEAFE" font-size="14" font-weight="500">
+    Đề tài: Phát hiện sự không nhất quán giữa Quảng cáo và Phản hồi khách hàng (Ngành Thời trang – ViMRHP Fashion)
+  </text>
+
+  <!-- ==================== KNOWLEDGE BASE CONTAINER ==================== -->
+  <rect x="30" y="116" width="1380" height="395" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="116" width="1380" height="40" rx="16" fill="#DBEAFE"/>
+  <rect x="30" y="140" width="1380" height="16" fill="#DBEAFE"/>
+  <text x="54" y="142" fill="#1E3A8A" font-size="16" font-weight="700">
+    CƠ SỞ TRI THỨC (KNOWLEDGE BASE) — 3 TẦNG NỀN TẢNG
+  </text>
+
+  <!-- Tier 1: Theoretical Knowledge -->
+  <g filter="url(#shadow)">
+    <rect x="54" y="174" width="424" height="316" rx="12" fill="#F8FAFC" stroke="#3B82F6" stroke-width="1.8"/>
+    <rect x="54" y="174" width="424" height="42" rx="12" fill="#2563EB"/>
+    <rect x="54" y="202" width="424" height="14" fill="#2563EB"/>
+    <text x="266" y="200" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">
+      TẦNG 1: CƠ SỞ LÝ THUYẾT HỌC THUẬT
+    </text>
+
+    <rect x="72" y="232" width="388" height="54" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="86" y="253" fill="#1E40AF" font-size="13.5" font-weight="700">1. Lý thuyết Kỳ vọng – Phủ nhận (EDT)</text>
+    <text x="86" y="274" fill="#334155" font-size="12">Định nghĩa sai lệch giữa cam kết quảng cáo và thực tế nhận hàng</text>
+
+    <rect x="72" y="296" width="388" height="54" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="86" y="317" fill="#1E40AF" font-size="13.5" font-weight="700">2. Học sâu Đa phương thức &amp; Cross-Attention</text>
+    <text x="86" y="338" fill="#334155" font-size="12">Học biểu diễn liên kết Ảnh–Chữ và đối chiếu độ lệch [u, v, |u-v|, u*v]</text>
+
+    <rect x="72" y="360" width="388" height="54" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="86" y="381" fill="#1E40AF" font-size="13.5" font-weight="700">3. Suy luận NLI &amp; So khớp Thị giác</text>
+    <text x="86" y="402" fill="#334155" font-size="12">Phát hiện quan hệ Mâu thuẫn (Contradiction) thay vì chỉ cảm xúc</text>
+
+    <rect x="72" y="424" width="388" height="54" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="86" y="445" fill="#1E40AF" font-size="13.5" font-weight="700">4. Lý thuyết XAI &amp; Độ trung thực (Faithfulness)</text>
+    <text x="86" y="466" fill="#334155" font-size="12">Grad-CAM, Integrated Gradients; Deletion/Insertion &amp; Sufficiency</text>
+  </g>
+
+  <!-- Tier 2: Domain Knowledge -->
+  <g filter="url(#shadow)">
+    <rect x="508" y="174" width="424" height="316" rx="12" fill="#F8FAFC" stroke="#0D9488" stroke-width="1.8"/>
+    <rect x="508" y="174" width="424" height="42" rx="12" fill="#0D9488"/>
+    <rect x="508" y="202" width="424" height="14" fill="#0D9488"/>
+    <text x="720" y="200" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">
+      TẦNG 2: TRI THỨC MIỀN THỜI TRANG (DOMAIN KB)
+    </text>
+
+    <rect x="526" y="232" width="388" height="54" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="540" y="253" fill="#115E59" font-size="13.5" font-weight="700">1. Phân loại 5 khía cạnh Thời trang (Taxonomy)</text>
+    <text x="540" y="274" fill="#334155" font-size="12">Màu sắc | Chất liệu | Form &amp; Size | Kiểu dáng | Lỗi gia công</text>
+
+    <rect x="526" y="296" width="388" height="54" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="540" y="317" fill="#115E59" font-size="13.5" font-weight="700">2. Từ điển đối lập &amp; Teencode TMĐT Việt</text>
+    <text x="540" y="338" fill="#334155" font-size="12">"dày ↔ mỏng xuyên nắng", "cotton mát ↔ bí"; sz→size, k→không</text>
+
+    <rect x="526" y="360" width="388" height="54" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="540" y="381" fill="#115E59" font-size="13.5" font-weight="700">3. Bộ quy tắc gán nhãn (ANNOTATION_GUIDELINE)</text>
+    <text x="540" y="402" fill="#334155" font-size="12">Tách lỗi sản phẩm khỏi lỗi giao hàng; nhận diện ca "5★ chê ngầm"</text>
+
+    <rect x="526" y="424" width="388" height="54" rx="8" fill="#F0FDFA" stroke="#99F6E4"/>
+    <text x="540" y="445" fill="#115E59" font-size="13.5" font-weight="700">4. Tri thức lọc nhiễu &amp; Chống rò rỉ dữ liệu</text>
+    <text x="540" y="466" fill="#334155" font-size="12">Lọc spam nhận xu, tách template Shopee, chia tập theo ShopId</text>
+  </g>
+
+  <!-- Tier 3: Pretrained Parametric Knowledge -->
+  <g filter="url(#shadow)">
+    <rect x="962" y="174" width="424" height="316" rx="12" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.8"/>
+    <rect x="962" y="174" width="424" height="42" rx="12" fill="#7C3AED"/>
+    <rect x="962" y="202" width="424" height="14" fill="#7C3AED"/>
+    <text x="1174" y="200" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">
+      TẦNG 3: TRI THỨC TIỀN HUẤN LUYỆN (PRETRAINED)
+    </text>
+
+    <rect x="980" y="232" width="388" height="54" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <text x="994" y="253" fill="#5B21B6" font-size="13.5" font-weight="700">1. Tri thức Ngôn ngữ Tiếng Việt (PhoBERT / XLM-R)</text>
+    <text x="994" y="274" fill="#334155" font-size="12">Hiểu ngữ nghĩa tiếng Việt, sắc thái phủ định &amp; ngữ cảnh đánh giá</text>
+
+    <rect x="980" y="296" width="388" height="54" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <text x="994" y="317" fill="#5B21B6" font-size="13.5" font-weight="700">2. Tri thức Thị giác–Ngôn ngữ (CLIP / SigLIP)</text>
+    <text x="994" y="338" fill="#334155" font-size="12">Không gian nhúng chung nhận diện màu sắc, kiểu dáng &amp; ghép phân loại</text>
+
+    <rect x="980" y="360" width="388" height="54" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <text x="994" y="381" fill="#5B21B6" font-size="13.5" font-weight="700">3. Tri thức Nhận dạng chữ trên ảnh (PaddleOCR)</text>
+    <text x="994" y="402" fill="#334155" font-size="12">Trích cam kết quảng cáo in trên ảnh (bảng size, chất liệu, chống nước)</text>
+
+    <rect x="980" y="424" width="388" height="54" rx="8" fill="#F5F3FF" stroke="#DDD6FE"/>
+    <text x="994" y="445" fill="#5B21B6" font-size="13.5" font-weight="700">4. Tri thức VLM hỗ trợ Silver Labeling (Qwen-VL)</text>
+    <text x="994" y="466" fill="#334155" font-size="12">Hỗ trợ gán nhãn bán tự động tập Train theo quy tắc chuẩn (Human-verified)</text>
+  </g>
+
+  <!-- Vertical Connectors from Knowledge Base to Execution Pipeline -->
+  <line x1="266" y1="511" x2="266" y2="572" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <line x1="720" y1="511" x2="720" y2="572" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <line x1="1174" y1="511" x2="1174" y2="572" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <rect x="520" y="527" width="400" height="26" rx="13" fill="#1E293B"/>
+  <text x="720" y="544" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">
+    Cấp tri thức, luật gán nhãn &amp; mô hình nền vào Pipeline vận hành
+  </text>
+
+  <!-- ==================== SYSTEM EXECUTION PIPELINE ==================== -->
+  <rect x="30" y="578" width="1380" height="356" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="578" width="1380" height="40" rx="16" fill="#F1F5F9"/>
+  <rect x="30" y="602" width="1380" height="16" fill="#F1F5F9"/>
+  <text x="54" y="604" fill="#0F172A" font-size="16" font-weight="700">
+    LUỒNG VẬN HÀNH HỆ THỐNG TỪ DỮ LIỆU THÔ ĐẾN GIẢI THÍCH XAI &amp; ỨNG DỤNG
+  </text>
+
+  <!-- Box 1: Data & Enrichment -->
+  <g filter="url(#shadow)">
+    <rect x="54" y="640" width="295" height="268" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <rect x="54" y="640" width="295" height="36" rx="12" fill="#F59E0B"/>
+    <rect x="54" y="662" width="295" height="14" fill="#F59E0B"/>
+    <text x="201" y="664" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">1. DỮ LIỆU &amp; LÀM GIÀU</text>
+    <text x="70" y="700" fill="#78350F" font-size="13" font-weight="700">Nguồn: ViMRHP – Fashion</text>
+    <text x="70" y="720" fill="#334155" font-size="12">• 3.510 mẫu | 502 SP | 370 shop</text>
+    <text x="70" y="738" fill="#334155" font-size="12">• 12.046 ảnh (đã giải nén sạch)</text>
+    <text x="70" y="756" fill="#334155" font-size="12">• Chia theo ShopId (70 / 15 / 15)</text>
+    <line x1="70" y1="772" x2="333" y2="772" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="70" y="794" fill="#78350F" font-size="13" font-weight="700">Làm giàu &amp; Gán nhãn:</text>
+    <text x="70" y="814" fill="#334155" font-size="12">• OCR ảnh QC → ocr_ad_text</text>
+    <text x="70" y="832" fill="#334155" font-size="12">• CLIP ghép đúng màu phân loại</text>
+    <text x="70" y="850" fill="#334155" font-size="12">• Test/Val: Gold (100% tay)</text>
+    <text x="70" y="868" fill="#334155" font-size="12">• Train: Silver + kiểm tra chéo</text>
+    <rect x="70" y="878" width="260" height="20" rx="6" fill="#FEF3C7"/>
+    <text x="200" y="892" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">Input: (Ad_Img, Ad_Text) ↔ (Rev_Img, Rev_Text)</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <line x1="349" y1="774" x2="395" y2="774" stroke="#475569" stroke-width="2.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Box 2: Multimodal DL Model -->
+  <g filter="url(#shadow)">
+    <rect x="401" y="640" width="320" height="268" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="401" y="640" width="320" height="36" rx="12" fill="#2563EB"/>
+    <rect x="401" y="662" width="320" height="14" fill="#2563EB"/>
+    <text x="561" y="664" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">2. HỌC SÂU ĐA PHƯƠNG THỨC</text>
+    <text x="417" y="700" fill="#1E3A8A" font-size="13" font-weight="700">Encoders song song:</text>
+    <text x="417" y="720" fill="#334155" font-size="12">• Text: PhoBERT-base-v2 (Ad &amp; Review)</text>
+    <text x="417" y="738" fill="#334155" font-size="12">• Image: SigLIP / CLIP ViT-B/16</text>
+    <line x1="417" y1="754" x2="705" y2="754" stroke="#BFDBFE" stroke-width="1.5"/>
+    <text x="417" y="776" fill="#1E3A8A" font-size="13" font-weight="700">Cross-Modal Discrepancy Network:</text>
+    <text x="417" y="796" fill="#334155" font-size="12">• Cross-Attention 3 chiều (I↔I, T↔T, I↔T)</text>
+    <text x="417" y="814" fill="#334155" font-size="12">• Đối chiếu độ lệch: [u, v, |u - v|, u * v]</text>
+    <text x="417" y="832" fill="#334155" font-size="12">• Multi-task MLP + Focal Loss (lệch lớp 1:2)</text>
+    <rect x="417" y="852" width="288" height="44" rx="8" fill="#DBEAFE"/>
+    <text x="561" y="870" text-anchor="middle" fill="#1E40AF" font-size="11.5" font-weight="700">Output 3 đầu ra song song:</text>
+    <text x="561" y="888" text-anchor="middle" fill="#1E3A8A" font-size="11.5">Visual_Inc | Textual_Inc | Overall_Inc</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <line x1="721" y1="774" x2="767" y2="774" stroke="#475569" stroke-width="2.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Box 3: Dual-Modal XAI -->
+  <g filter="url(#shadow)">
+    <rect x="773" y="640" width="295" height="268" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+    <rect x="773" y="640" width="295" height="36" rx="12" fill="#0D9488"/>
+    <rect x="773" y="662" width="295" height="14" fill="#0D9488"/>
+    <text x="920" y="664" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">3. GIẢI THÍCH XAI HAI CHIỀU</text>
+    <text x="789" y="700" fill="#115E59" font-size="13" font-weight="700">Giải thích Định tính (Trực quan):</text>
+    <text x="789" y="720" fill="#334155" font-size="12">• Ảnh: Grad-CAM &amp; Patch Diff Map</text>
+    <text x="789" y="738" fill="#334155" font-size="12">  (khoanh vùng lệch màu/form/lỗi)</text>
+    <text x="789" y="758" fill="#334155" font-size="12">• Chữ: Integrated Gradients (Captum)</text>
+    <text x="789" y="776" fill="#334155" font-size="12">  (highlight cụm từ mâu thuẫn)</text>
+    <line x1="789" y1="792" x2="1052" y2="792" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="789" y="814" fill="#115E59" font-size="13" font-weight="700">Kiểm chứng Định lượng (Faithfulness):</text>
+    <text x="789" y="834" fill="#334155" font-size="12">• Ảnh: Deletion / Insertion AUC</text>
+    <text x="789" y="852" fill="#334155" font-size="12">• Chữ: Comprehensiveness &amp; Sufficiency</text>
+    <rect x="789" y="868" width="263" height="28" rx="6" fill="#CCFBF1"/>
+    <text x="920" y="886" text-anchor="middle" fill="#115E59" font-size="11.5" font-weight="700">Chứng minh lời giải thích trung thực</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <line x1="1068" y1="774" x2="1114" y2="774" stroke="#475569" stroke-width="2.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Box 4: Evaluation & Application -->
+  <g filter="url(#shadow)">
+    <rect x="1120" y="640" width="266" height="268" rx="12" fill="#FDF2F8" stroke="#DB2777" stroke-width="2"/>
+    <rect x="1120" y="640" width="266" height="36" rx="12" fill="#DB2777"/>
+    <rect x="1120" y="662" width="266" height="14" fill="#DB2777"/>
+    <text x="1253" y="664" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">4. ĐÁNH GIÁ &amp; DEMO</text>
+    <text x="1136" y="700" fill="#831843" font-size="13" font-weight="700">Thực nghiệm (56 Shop mới):</text>
+    <text x="1136" y="720" fill="#334155" font-size="12">• Macro-F1, PR-AUC, ROC-AUC</text>
+    <text x="1136" y="738" fill="#334155" font-size="12">• Ablation: Text vs Image vs Fusion</text>
+    <text x="1136" y="756" fill="#334155" font-size="12">• Ca đặc biệt: 4–5★ chê ngầm</text>
+    <line x1="1136" y1="772" x2="1370" y2="772" stroke="#FBCFE8" stroke-width="1.5"/>
+    <text x="1136" y="794" fill="#831843" font-size="13" font-weight="700">Ứng dụng cấp Sản phẩm:</text>
+    <text x="1136" y="814" fill="#334155" font-size="12">• Tính Ad Trust Score / sản phẩm</text>
+    <text x="1136" y="832" fill="#334155" font-size="12">• Xuất Top-3 review bằng chứng</text>
+    <text x="1136" y="850" fill="#334155" font-size="12">• Web Demo (Streamlit / Gradio)</text>
+    <rect x="1136" y="868" width="234" height="28" rx="6" fill="#FCE7F3"/>
+    <text x="1253" y="886" text-anchor="middle" fill="#9D174D" font-size="11.5" font-weight="700">Cảnh báo minh bạch cho người mua</text>
+  </g>
+</svg>

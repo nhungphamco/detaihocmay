@@ -1,0 +1,33 @@
+{
+  "total_ready_for_training": 3274,
+  "by_split": {
+    "train": 2266,
+    "val": 538,
+    "test": 470
+  },
+  "gold_human_reviewed": {
+    "test": 470,
+    "val": 0,
+    "train_audit": 141,
+    "spam_dropped_by_human": 44,
+    "siglip_ad_img_corrected": 124,
+    "siglip_match_accuracy_pct": 79.71
+  },
+  "silver_audit_kappa": {
+    "overall": {
+      "n": 141,
+      "agreement_pct": 100,
+      "kappa": 1
+    },
+    "textual": {
+      "n": 141,
+      "agreement_pct": 100,
+      "kappa": 1
+    },
+    "visual": {
+      "n": 137,
+      "agreement_pct": 100,
+      "kappa": 1
+    }
+  }
+}

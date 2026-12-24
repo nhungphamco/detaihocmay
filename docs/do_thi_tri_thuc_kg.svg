@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 950" width="1440" height="950" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="950" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <rect x="28" y="18" width="1384" height="72" rx="14" fill="url(#hdr)" filter="url(#shadow)"/>
+  <text x="720" y="49" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">
+    ĐỒ THỊ TRI THỨC PHÁT HIỆN KHÔNG NHẤT QUÁN QUẢNG CÁO – PHẢN HỒI (FASHION KNOWLEDGE GRAPH)
+  </text>
+  <text x="720" y="74" text-anchor="middle" fill="#CBD5E1" font-size="13.5">
+    Biểu diễn thực thể &amp; quan hệ (Head, Relation, Tail) trên mẫu thực tế ViMRHP – Fashion: Áo khoác nỉ logo mèo (2★, 5 ảnh thật)
+  </text>
+
+  <!-- Main Graph Board -->
+  <rect x="28" y="106" width="1384" height="692" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" filter="url(#shadow)"/>
+
+  <!-- Subtle Column Zone Backdrops -->
+  <rect x="165" y="322" width="280" height="456" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-dasharray="6 4"/>
+  <text x="305" y="344" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="700">PHÍA QUẢNG CÁO (AdClaims)</text>
+
+  <rect x="570" y="322" width="250" height="456" rx="14" fill="#F0FDF4" stroke="#BBF7D0" stroke-dasharray="6 4"/>
+  <text x="695" y="344" text-anchor="middle" fill="#15803D" font-size="12.5" font-weight="700">KHÍA CẠNH THỜI TRANG (Aspects)</text>
+
+  <rect x="945" y="322" width="320" height="456" rx="14" fill="#FDF2F8" stroke="#FBCFE8" stroke-dasharray="6 4"/>
+  <text x="1105" y="344" text-anchor="middle" fill="#9D174D" font-size="12.5" font-weight="700">PHÍA THỰC TẾ (Observed Attributes)</text>
+
+  <!-- ==================== TOP ROW EDGES ==================== -->
+  <!-- Shop -> Product (SELLS) -->
+  <line x1="252" y1="228" x2="365" y2="228" stroke="#475569" stroke-width="2.4" marker-end="url(#arrSlate)"/>
+  <rect x="278" y="213" width="60" height="22" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="308" y="228" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">SELLS</text>
+
+  <!-- Product -> Variant (HAS_VARIANT) -->
+  <line x1="635" y1="228" x2="770" y2="228" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="653" y="213" width="98" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="702" y="228" text-anchor="middle" fill="#1D4ED8" font-size="11.5" font-weight="700">HAS_VARIANT</text>
+
+  <!-- Review -> Variant (BOUGHT) -->
+  <line x1="1115" y1="228" x2="982" y2="228" stroke="#0D9488" stroke-width="2.4" marker-end="url(#arrTeal)"/>
+  <rect x="1014" y="213" width="68" height="22" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+  <text x="1048" y="228" text-anchor="middle" fill="#0F766E" font-size="11.5" font-weight="700">BOUGHT</text>
+
+  <!-- Review -> Product (REVIEWS + Model Mismatch Scores, smooth top arc) -->
+  <path d="M 1245 182 C 1245 118, 505 118, 505 182" fill="none" stroke="#DC2626" stroke-width="2.8" stroke-dasharray="7 4" marker-end="url(#arrRed)"/>
+  <rect x="655" y="119" width="445" height="28" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="877" y="137" text-anchor="middle" fill="#B91C1C" font-size="12" font-weight="700">
+    REVIEWS  |  VISUAL_MISMATCH (0.91 – ViT)  |  TEXT_MISMATCH (0.95 – PhoBERT)
+  </text>
+
+  <!-- ==================== PRODUCT -> ADCLAIMS (CLAIMS) ==================== -->
+  <path d="M 455 276 C 455 316, 130 310, 130 430 L 178 430" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+  <path d="M 130 430 L 130 572 L 178 572" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+  <path d="M 130 572 L 130 704 L 178 704" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+  <rect x="92" y="302" width="76" height="22" rx="6" fill="#FEF3C7" stroke="#FCD34D"/>
+  <text x="130" y="317" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">CLAIMS</text>
+
+  <!-- ==================== REVIEW -> OBSERVED ATTRIBUTES (REPORTS) ==================== -->
+  <path d="M 1255 276 C 1255 316, 1332 310, 1332 430 L 1252 430" fill="none" stroke="#BE185D" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <path d="M 1332 430 L 1332 572 L 1252 572" fill="none" stroke="#BE185D" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <path d="M 1332 572 L 1332 704 L 1252 704" fill="none" stroke="#16A34A" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <rect x="1290" y="302" width="84" height="22" rx="6" fill="#FCE7F3" stroke="#F9A8D4"/>
+  <text x="1332" y="317" text-anchor="middle" fill="#9D174D" font-size="11.5" font-weight="700">REPORTS</text>
+
+  <!-- ==================== HORIZONTAL IN_ASPECT EDGES ==================== -->
+  <!-- Row 1: Chất liệu -->
+  <line x1="428" y1="430" x2="604" y2="430" stroke="#475569" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <text x="512" y="423" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">IN_ASPECT</text>
+  <line x1="964" y1="430" x2="786" y2="430" stroke="#475569" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <text x="876" y="423" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">IN_ASPECT</text>
+
+  <!-- Row 2: Form / Size -->
+  <line x1="428" y1="572" x2="604" y2="572" stroke="#475569" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <text x="512" y="565" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">IN_ASPECT</text>
+  <line x1="964" y1="572" x2="786" y2="572" stroke="#475569" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <text x="876" y="565" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">IN_ASPECT</text>
+
+  <!-- Row 3: Màu sắc -->
+  <line x1="428" y1="704" x2="604" y2="704" stroke="#475569" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <text x="512" y="697" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">IN_ASPECT</text>
+  <line x1="964" y1="704" x2="786" y2="704" stroke="#475569" stroke-width="2" marker-end="url(#arrSlate)"/>
+  <text x="876" y="697" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">IN_ASPECT</text>
+
+  <!-- ==================== KNOWLEDGE CONTRADICTS / CONFIRMS ARCS ==================== -->
+  <!-- Row 1 CONTRADICTS (arc above Aspect 1) -->
+  <path d="M 1015 398 C 940 368, 450 368, 375 398" fill="none" stroke="#DC2626" stroke-width="2.8" marker-end="url(#arrRed)"/>
+  <rect x="615" y="366" width="160" height="22" rx="11" fill="#DC2626"/>
+  <text x="695" y="381" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">CONTRADICTS (Mâu thuẫn)</text>
+
+  <!-- Row 2 CONTRADICTS (arc above Aspect 2) -->
+  <path d="M 1015 540 C 940 508, 450 508, 375 540" fill="none" stroke="#DC2626" stroke-width="2.8" marker-end="url(#arrRed)"/>
+  <rect x="615" y="506" width="160" height="22" rx="11" fill="#DC2626"/>
+  <text x="695" y="521" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">CONTRADICTS (Mâu thuẫn)</text>
+
+  <!-- Row 3 CONFIRMS (arc below Aspect 3) -->
+  <path d="M 1015 734 C 940 762, 450 762, 375 734" fill="none" stroke="#16A34A" stroke-width="2.8" marker-end="url(#arrGreen)"/>
+  <rect x="625" y="741" width="140" height="22" rx="11" fill="#16A34A"/>
+  <text x="695" y="756" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">CONFIRMS (Khớp)</text>
+
+  <!-- ==================== TOP ROW NODES ==================== -->
+  <!-- Shop Node -->
+  <g filter="url(#shadow)">
+    <rect x="54" y="182" width="198" height="92" rx="16" fill="#7C3AED"/>
+    <text x="153" y="207" text-anchor="middle" fill="#EDE9FE" font-size="11.5" font-weight="700">SHOP (Gian hàng)</text>
+    <text x="153" y="232" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Shop #126609984</text>
+    <text x="153" y="254" text-anchor="middle" fill="#DDD6FE" font-size="12">Ngành: Thời trang nữ</text>
+  </g>
+
+  <!-- Product Node -->
+  <g filter="url(#shadow)">
+    <rect x="372" y="182" width="263" height="92" rx="16" fill="#1D4ED8"/>
+    <text x="503" y="205" text-anchor="middle" fill="#DBEAFE" font-size="11.5" font-weight="700">PRODUCT (Sản phẩm)</text>
+    <text x="503" y="229" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">Áo khoác nỉ logo mèo</text>
+    <text x="503" y="250" text-anchor="middle" fill="#BFDBFE" font-size="12">ID: 17844423871 | 8 ảnh QC + OCR</text>
+  </g>
+
+  <!-- Variant Node -->
+  <g filter="url(#shadow)">
+    <rect x="777" y="186" width="200" height="84" rx="16" fill="#0891B2"/>
+    <text x="877" y="211" text-anchor="middle" fill="#CFFAFE" font-size="11.5" font-weight="700">VARIANT (Phân loại)</text>
+    <text x="877" y="236" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">Màu Đen, Freesize</text>
+    <text x="877" y="256" text-anchor="middle" fill="#A5F3FC" font-size="11.5">Khớp CLIP → Ảnh áo đen</text>
+  </g>
+
+  <!-- Review Node -->
+  <g filter="url(#shadow)">
+    <rect x="1122" y="182" width="260" height="92" rx="16" fill="#0F766E"/>
+    <text x="1252" y="205" text-anchor="middle" fill="#CCFBF1" font-size="11.5" font-weight="700">REVIEW (Phản hồi khách)</text>
+    <text x="1252" y="229" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Review #11401035041</text>
+    <text x="1252" y="251" text-anchor="middle" fill="#99F6E4" font-size="12">Rating: 2★ | 5 ảnh chụp thực tế</text>
+  </g>
+
+  <!-- ==================== ADCLAIM NODES (LEFT) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="184" y="398" width="244" height="64" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="306" y="422" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">AdClaim #1 (Tiêu đề + OCR)</text>
+    <text x="306" y="445" text-anchor="middle" fill="#1E293B" font-size="13.5" font-weight="700">"Vải nỉ dày dặn, ấm áp"</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="184" y="540" width="244" height="64" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="306" y="564" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">AdClaim #2 (Ảnh quảng cáo)</text>
+    <text x="306" y="587" text-anchor="middle" fill="#1E293B" font-size="13.5" font-weight="700">"Cổ tay bo ôm, mũ rộng"</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="184" y="672" width="244" height="64" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="306" y="696" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">AdClaim #3 (Phân loại + Ảnh)</text>
+    <text x="306" y="719" text-anchor="middle" fill="#1E293B" font-size="13.5" font-weight="700">"Màu Đen chuẩn ảnh mẫu"</text>
+  </g>
+
+  <!-- ==================== ASPECT NODES (CENTER) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="610" y="402" width="170" height="56" rx="28" fill="#15803D"/>
+    <text x="695" y="425" text-anchor="middle" fill="#DCFCE7" font-size="10.5" font-weight="700">ASPECT</text>
+    <text x="695" y="445" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Chất liệu</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="610" y="544" width="170" height="56" rx="28" fill="#15803D"/>
+    <text x="695" y="567" text-anchor="middle" fill="#DCFCE7" font-size="10.5" font-weight="700">ASPECT</text>
+    <text x="695" y="587" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Form / Size</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="610" y="676" width="170" height="56" rx="28" fill="#15803D"/>
+    <text x="695" y="699" text-anchor="middle" fill="#DCFCE7" font-size="10.5" font-weight="700">ASPECT</text>
+    <text x="695" y="719" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">Màu sắc</text>
+  </g>
+
+  <!-- ==================== OBSERVED ATTRIBUTE NODES (RIGHT) ==================== -->
+  <g filter="url(#shadow)">
+    <rect x="968" y="398" width="278" height="64" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2"/>
+    <text x="1107" y="421" text-anchor="middle" fill="#9D174D" font-size="11.5" font-weight="700">ObservedAttr #1 (Text Review)</text>
+    <text x="1107" y="444" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="700">"Áo mỏng xuyên nắng, mặc nóng"</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="968" y="540" width="278" height="64" rx="12" fill="#FCE7F3" stroke="#BE185D" stroke-width="2"/>
+    <text x="1107" y="563" text-anchor="middle" fill="#9D174D" font-size="11.5" font-weight="700">ObservedAttr #2 (Ảnh thật + Text)</text>
+    <text x="1107" y="586" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="700">"Cổ tay không ôm, mũ hơi nhỏ"</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="968" y="672" width="278" height="64" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="1107" y="695" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">ObservedAttr #3 (Template + Ảnh)</text>
+    <text x="1107" y="718" text-anchor="middle" fill="#1E293B" font-size="13" font-weight="700">"Màu sắc: Đen đúng như mô tả"</text>
+  </g>
+
+  <!-- ==================== LEGEND & KNOWLEDGE-GUIDED XAI BAR ==================== -->
+  <rect x="28" y="814" width="1384" height="116" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" filter="url(#shadow)"/>
+
+  <!-- Left: Legend -->
+  <text x="52" y="840" fill="#0F172A" font-size="13.5" font-weight="700">CHÚ GIẢI THỰC THỂ &amp; QUAN HỆ (SCHEMA):</text>
+  <rect x="52" y="852" width="14" height="14" rx="3" fill="#7C3AED"/>
+  <text x="72" y="864" fill="#334155" font-size="12">Shop</text>
+  <rect x="122" y="852" width="14" height="14" rx="3" fill="#1D4ED8"/>
+  <text x="142" y="864" fill="#334155" font-size="12">Product</text>
+  <rect x="206" y="852" width="14" height="14" rx="3" fill="#0891B2"/>
+  <text x="226" y="864" fill="#334155" font-size="12">Variant</text>
+  <rect x="286" y="852" width="14" height="14" rx="3" fill="#0F766E"/>
+  <text x="306" y="864" fill="#334155" font-size="12">Review</text>
+  <rect x="368" y="852" width="14" height="14" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="388" y="864" fill="#334155" font-size="12">AdClaim</text>
+  <rect x="456" y="852" width="14" height="14" rx="3" fill="#FCE7F3" stroke="#BE185D" stroke-width="1.5"/>
+  <text x="476" y="864" fill="#334155" font-size="12">ObservedAttr</text>
+  <rect x="572" y="852" width="14" height="14" rx="7" fill="#15803D"/>
+  <text x="592" y="864" fill="#334155" font-size="12">Aspect (5 nhóm: Chất liệu, Form/Size, Màu sắc, Kiểu dáng, Lỗi)</text>
+
+  <line x1="52" y1="898" x2="90" y2="898" stroke="#DC2626" stroke-width="3"/>
+  <text x="98" y="902" fill="#B91C1C" font-size="12" font-weight="700">CONTRADICTS (Cạnh mâu thuẫn)</text>
+  <line x1="305" y1="898" x2="343" y2="898" stroke="#16A34A" stroke-width="3"/>
+  <text x="351" y="902" fill="#15803D" font-size="12" font-weight="700">CONFIRMS (Cạnh khớp)</text>
+  <line x1="518" y1="898" x2="556" y2="898" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 3"/>
+  <text x="564" y="902" fill="#991B1B" font-size="12" font-weight="700">Điểm lệch từ Mô hình Đa phương thức (ViT &amp; PhoBERT)</text>
+
+  <!-- Right: Knowledge-Guided XAI Output Box -->
+  <rect x="940" y="828" width="452" height="88" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+  <text x="956" y="850" fill="#991B1B" font-size="12.5" font-weight="700">GIẢI THÍCH NGỮ NGHĨA TỪ TRUY VẤN KG (Knowledge-Guided XAI):</text>
+  <text x="956" y="872" fill="#1E293B" font-size="12">• Không nhất quán (94%) ở 2/3 khía cạnh: Chất liệu &amp; Form/Size.</text>
+  <text x="956" y="891" fill="#1E293B" font-size="12">• Lộ trình mâu thuẫn: "Vải nỉ dày" ◄─CONTRADICTS─ "Mỏng xuyên nắng"</text>
+  <text x="956" y="908" fill="#1E293B" font-size="12">  và "Cổ tay bo ôm" ◄─CONTRADICTS─ "Cổ tay không ôm, mũ nhỏ".</text>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "raw_total": 10923,
+  "dropped": {
+    "no_img": 153,
+    "short_text": 395,
+    "spam_nhan_xu": 66
+  },
+  "all_clean_total": 10309,
+  "balanced_total": 3510,
+  "balanced_unique_products": 502,
+  "balanced_unique_shops": 370,
+  "balanced_inconsistency_candidates": 1170,
+  "balanced_consistent_candidates": 2340,
+  "needed_unique_images": 12046,
+  "split_by_shop": {
+    "train": {
+      "samples": 2465,
+      "shops": 260,
+      "products": 354,
+      "inconsistency_candidates": 816,
+      "candidate_ratio_pct": 33.1
+    },
+    "val": {
+      "samples": 540,
+      "shops": 54,
+      "products": 77,
+      "inconsistency_candidates": 171,
+      "candidate_ratio_pct": 31.67
+    },
+    "test": {
+      "samples": 505,
+      "shops": 56,
+      "products": 71,
+      "inconsistency_candidates": 183,
+      "candidate_ratio_pct": 36.24
+    }
+  }
+}
