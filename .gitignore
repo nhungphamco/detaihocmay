@@ -1,0 +1,50 @@
+# ============================================================
+# Python / Virtual Environments / Notebooks
+# ============================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ============================================================
+# Node.js / OS / IDE
+# ============================================================
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# ============================================================
+# Large Datasets, Raw Archives & Extracted Images (Download via Hugging Face)
+# ============================================================
+data/vimrhp_fashion/
+data/images/
+data/processed/team_submissions/
+data/processed/fashion_all_clean.jsonl
+data/processed/fashion_balanced.jsonl
+data/processed/fashion_enriched_labeled.jsonl
+data/processed/step3_gemini_labels.jsonl
+data/processed/annotation_*_gold*.csv
+vercel_review_app/
+
+# ============================================================
+# Model Weights, Binaries & Large Archives
+# ============================================================
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.zip
+*.tar.gz
+*.exe
+tools/cloudflared.exe
