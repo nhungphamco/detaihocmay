@@ -1,5 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
 
 function md(lines) {
   return {
@@ -1153,6 +1157,133 @@ for i, r in enumerate(tqdm(test_rows, desc="Exporting Web Demo JSON")):
         rec['visual_heatmap_7x7'] = hm7
     export_samples[rid] = rec
 
+# ==================== XAI FAITHFULNESS EVALUATION (QUANTITATIVE) ====================
+@torch.no_grad()
+def evaluate_xai_faithfulness(eval_indices, max_samples=40):
+    """Đánh giá định lượng độ trung thực XAI (Faithfulness):
+    - Nhánh Văn bản: Comprehensiveness@20% (↑) & Sufficiency@20% (↓) so với xóa ngẫu nhiên.
+    - Nhánh Hình ảnh: Deletion AUC (↓) & Insertion AUC (↑) bằng Gaussian Blur so với che ngẫu nhiên."""
+    rng = np.random.RandomState(42)
+    chosen = list(eval_indices)[:max_samples]
+    trapz_fn = getattr(np, 'trapezoid', np.trapz)
+    fracs = np.array([0.0, 0.2, 0.4, 0.6, 0.8, 1.0], dtype=np.float32)
+
+    txt_comp_x, txt_comp_r, txt_suff_x, txt_suff_r = [], [], [], []
+    vis_del_x, vis_del_r, vis_ins_x, vis_ins_r = [], [], [], []
+
+    for idx in tqdm(chosen, desc="Evaluating XAI Faithfulness"):
+        r = test_rows[idx]
+        rid = str(r['review_id'])
+        rec = export_samples.get(rid)
+        if not rec or not rec.get('has_xai'):
+            continue
+
+        # 1. Textual Faithfulness (Comprehensiveness & Sufficiency @ 20%)
+        ad_s = build_ad_side(r)
+        rv_s = build_review_side(r)
+        r_words = [w for w in (rec.get('review_xai_words') or []) if w.get('word') and not PUNCT_ONLY_RE.match(w['word'])]
+        if len(r_words) >= 3:
+            k = max(1, int(round(0.20 * len(r_words))))
+            order_x = np.argsort([-float(w.get('score', 0.0)) for w in r_words])
+            order_r = rng.permutation(len(r_words))
+            top_x = set(order_x[:k].tolist())
+            top_r = set(order_r[:k].tolist())
+
+            def _join_sel(keep_set):
+                s = ' '.join(r_words[j]['word'] for j in range(len(r_words)) if j in keep_set).strip()
+                return s if s else 'bình thường'
+
+            all_idx = set(range(len(r_words)))
+            variants = [
+                rv_s,
+                _join_sel(all_idx - top_x),
+                _join_sel(top_x),
+                _join_sel(all_idx - top_r),
+                _join_sel(top_r),
+            ]
+            ids_l, m_l = [], []
+            for t in variants:
+                enc = encode_ad_review_pair(ad_s, t)
+                ids_l.append(enc['input_ids'])
+                m_l.append(enc['attention_mask'])
+            probs = _text_only_prob_batch(torch.cat(ids_l, dim=0).to(DEVICE), torch.cat(m_l, dim=0).to(DEVICE)).float().cpu().numpy()
+            p0, p_wo_x, p_only_x, p_wo_r, p_only_r = [float(x) for x in probs]
+            txt_comp_x.append(p0 - p_wo_x)
+            txt_suff_x.append(p0 - p_only_x)
+            txt_comp_r.append(p0 - p_wo_r)
+            txt_suff_r.append(p0 - p_only_r)
+
+        # 2. Visual Faithfulness (Deletion AUC & Insertion AUC with Gaussian Blur)
+        hm14 = rec.get('visual_heatmap_14x14')
+        if hm14 and len(hm14) == 14:
+            ad_rel = (r.get('matched_ad_image') or '').replace('\\\\', '/')
+            rv_rel = (r.get('primary_review_image') or '').replace('\\\\', '/')
+            ad_p = os.path.join(MASK_DIR, ad_rel) if os.path.exists(os.path.join(MASK_DIR, ad_rel)) else os.path.join(IMG_DIR, ad_rel)
+            rv_p = os.path.join(MASK_DIR, rv_rel) if os.path.exists(os.path.join(MASK_DIR, rv_rel)) else os.path.join(IMG_DIR, rv_rel)
+            if os.path.exists(ad_p) and os.path.exists(rv_p):
+                ad_pil = Image.open(ad_p).convert('RGB')
+                rv_np = np.array(Image.open(rv_p).convert('RGB').resize((224, 224)))
+                rv_blur = cv2.GaussianBlur(rv_np, (21, 21), 8.0)
+                flat_hm = np.array(hm14, dtype=np.float32).reshape(-1)
+                ord_x = np.argsort(-flat_hm)
+                ord_r = rng.permutation(196)
+
+                enc0 = encode_ad_review_pair(ad_s, rv_s)
+                ad_t0 = tf_eval(ad_pil).unsqueeze(0).to(DEVICE)
+                cd_t0 = torch.tensor(test_ds.color_deltas[idx], dtype=torch.float32, device=DEVICE).unsqueeze(0)
+                cl_t0 = torch.tensor([float(r.get('review_img_clarity_score') or 150.0) / 500.0], dtype=torch.float32, device=DEVICE).clamp(0.0, 1.0)
+
+                def _vis_curve(order_arr, mode='del'):
+                    imgs = []
+                    for fr in fracs:
+                        n_p = int(round(float(fr) * 196))
+                        canvas = rv_np.copy() if mode == 'del' else rv_blur.copy()
+                        src_px = rv_blur if mode == 'del' else rv_np
+                        for p_idx in order_arr[:n_p]:
+                            gy, gx = divmod(int(p_idx), 14)
+                            y0, x0 = gy * 16, gx * 16
+                            canvas[y0:y0+16, x0:x0+16] = src_px[y0:y0+16, x0:x0+16]
+                        imgs.append(tf_eval(Image.fromarray(canvas)))
+                    rv_b = torch.stack(imgs, dim=0).to(DEVICE)
+                    B = rv_b.shape[0]
+                    out = model.forward_from_inputs(
+                        enc0['input_ids'].to(DEVICE).expand(B, -1),
+                        enc0['attention_mask'].to(DEVICE).expand(B, -1),
+                        ad_t0.expand(B, -1, -1, -1),
+                        rv_b,
+                        cd_t0.expand(B, -1),
+                        cl_t0.expand(B),
+                    )
+                    probs_v = torch.sigmoid(out['logit_vis'].float() / best_T).cpu().numpy()
+                    return float(trapz_fn(probs_v, fracs))
+
+                vis_del_x.append(_vis_curve(ord_x, 'del'))
+                vis_del_r.append(_vis_curve(ord_r, 'del'))
+                vis_ins_x.append(_vis_curve(ord_x, 'ins'))
+                vis_ins_r.append(_vis_curve(ord_r, 'ins'))
+
+    def _m(arr):
+        return round(float(np.mean(arr)), 4) if arr else None
+
+    return {
+        'n_samples': len(txt_comp_x),
+        'visual': {
+            'xai_deletion_auc': _m(vis_del_x),
+            'random_deletion_auc': _m(vis_del_r),
+            'xai_insertion_auc': _m(vis_ins_x),
+            'random_insertion_auc': _m(vis_ins_r),
+        },
+        'textual': {
+            'xai_comp_20': _m(txt_comp_x),
+            'random_comp_20': _m(txt_comp_r),
+            'xai_suff_20': _m(txt_suff_x),
+            'random_suff_20': _m(txt_suff_r),
+        },
+    }
+
+xai_faithfulness = evaluate_xai_faithfulness(pos_idx, max_samples=40)
+print("📐 KẾT QUẢ XAI FAITHFULNESS:", json.dumps(xai_faithfulness, ensure_ascii=False))
+
 bundle = {
     'meta': {
         'model_name': 'Model 5 — PhoBERT-v2 MCR-SANCL-ViT (SegFormer + LAB Delta + Clause XAI)',
@@ -1170,6 +1301,7 @@ bundle = {
             'visual': m_vi,
             'aspect_micro_f1': asp_micro_f1,
         },
+        'xai_faithfulness': xai_faithfulness,
     },
     'samples': export_samples,
 }
@@ -1353,6 +1485,6 @@ const nb = {
   cells,
 };
 
-const outPath = path.resolve('d:/học máy/thu thập dữ liệu/notebooks/05_mcr_sancl_inconsistency_xai_colab.ipynb');
+const outPath = path.join(ROOT_DIR, 'notebooks', '05_mcr_sancl_inconsistency_xai_colab.ipynb');
 fs.writeFileSync(outPath, JSON.stringify(nb, null, 2), 'utf8');
 console.log('Generated improved notebook:', outPath, '| cells:', cells.length);

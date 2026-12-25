@@ -1,8 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const colabPath = path.resolve('d:/học máy/thu thập dữ liệu/notebooks/05_mcr_sancl_inconsistency_xai_colab.ipynb');
-const outPath = path.resolve('d:/học máy/thu thập dữ liệu/notebooks/05_mcr_sancl_inconsistency_xai_kaggle.ipynb');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const colabPath = path.join(ROOT_DIR, 'notebooks', '05_mcr_sancl_inconsistency_xai_colab.ipynb');
+const outPath = path.join(ROOT_DIR, 'notebooks', '05_mcr_sancl_inconsistency_xai_kaggle.ipynb');
 
 const nb = JSON.parse(fs.readFileSync(colabPath, 'utf8'));
 
