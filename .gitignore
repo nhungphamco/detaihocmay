@@ -33,6 +33,7 @@ data/processed/fashion_balanced.jsonl
 data/processed/fashion_enriched_labeled.jsonl
 data/processed/step3_gemini_labels.jsonl
 data/processed/annotation_*_gold*.csv
+data/processed/moderation_decisions.json
 vercel_review_app/
 
 # ============================================================
