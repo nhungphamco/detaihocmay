@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Demo Mô phỏng — Test Chrome Extension 1-Click</title>
+  <style>
+    :root { --shopee: #ee4d2d; --bg: #f5f5f5; --surface: #fff; --border: #e5e7eb; --text: #1f2937; --muted: #6b7280; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .sim-banner {
+      background: #1e293b; color: #fff; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .sim-banner select { padding: 6px 10px; border-radius: 8px; border: none; font-size: 13px; max-width: 440px; }
+    .sim-banner a, .sim-banner button {
+      background: #334155; color: #fff; border: 1px solid #475569; border-radius: 8px; padding: 6px 11px;
+      font-size: 12.5px; font-weight: 700; text-decoration: none; cursor: pointer;
+    }
+    .sim-banner button.run-local { background: #2563eb; border-color: #2563eb; }
+    .shop-header { background: linear-gradient(180deg, #f53d2d, #f63); color: #fff; padding: 12px 24px; font-weight: 800; font-size: 17px; }
+    .wrap { max-width: 1120px; margin: 18px auto 48px; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+    .prod-card { background: var(--surface); border-radius: 6px; padding: 20px; display: grid; grid-template-columns: 400px 1fr; gap: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    @media (max-width: 820px) { .prod-card { grid-template-columns: 1fr; } }
+    .main-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: #eee; }
+    .thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
+    .thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
+    .thumbs img.sel { border-color: var(--shopee); }
+    .prod-title { margin: 0 0 10px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+    .rating-strip { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .star-big { color: var(--shopee); font-weight: 800; font-size: 18px; }
+    .price-box { background: #fafafa; padding: 14px 16px; margin: 14px 0; border-radius: 6px; color: var(--shopee); font-size: 24px; font-weight: 800; }
+    .variant-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 18px; }
+    .v-pill { border: 1px solid #d1d5db; background: #fff; padding: 6px 12px; border-radius: 4px; font-size: 13px; cursor: pointer; }
+    .buy-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .btn-cart { border: 1px solid var(--shopee); background: #ffeee8; color: var(--shopee); padding: 12px 22px; font-weight: 700; border-radius: 4px; cursor: pointer; }
+    .btn-buy { border: none; background: var(--shopee); color: #fff; padding: 12px 28px; font-weight: 700; border-radius: 4px; cursor: pointer; }
+    .rev-section { background: var(--surface); border-radius: 6px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .rev-item { border-top: 1px solid #f1f5f9; padding: 14px 0; display: grid; grid-template-columns: 44px 1fr; gap: 12px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: #e2e8f0; display: grid; place-items: center; font-weight: 800; color: #475569; }
+    .rev-stars { color: var(--shopee); font-size: 14px; }
+    .rev-meta { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+    .rev-photos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .rev-photos img { width: 72px; height: 72px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
+    .inline-preview-box { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 14px 16px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="sim-banner">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span>🛒 <b>Trang TMĐT Mô phỏng (71 SP thật)</b> — Cài <code>chrome_extension/</code> rồi bấm 1 nút kiểm định ngay tại đây!</span>
+      <select id="prodSelect"></select>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="btnLocalCheck" class="run-local">⚖️ Thử gọi API Extension ngay (không cần cài Extension)</button>
+      <a href="/">← Về Web Demo chính</a>
+    </div>
+  </div>
+
+  <div class="shop-header">Shopee-Style Demo Store • Thời trang Việt Nam</div>
+
+  <div class="wrap">
+    <div id="inlineResult" class="inline-preview-box"></div>
+
+    <div class="prod-card" data-xai-product>
+      <div>
+        <img id="mainAdImg" class="main-photo" data-xai-ad-image src="" alt="Ảnh sản phẩm" />
+        <div id="adThumbs" class="thumbs"></div>
+      </div>
+      <div>
+        <span id="subCatBadge" style="background:#fee2e2;color:#b91c1c;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:4px">Yêu thích</span>
+        <h1 id="prodTitle" class="prod-title" data-xai-title>Đang tải sản phẩm...</h1>
+        <div class="rating-strip">
+          <span class="star-big" data-xai-rating id="prodRating">4.9</span>
+          <span id="prodStarsIcon" style="color:#ee4d2d">★★★★★</span>
+          <span id="prodRevCount" style="color:var(--muted)">0 Đánh giá</span>
+          <span id="shopBadge" style="color:var(--muted)">Shop #—</span>
+        </div>
+        <div class="price-box">₫189.000 – ₫259.000</div>
+        <div style="font-size:13px;color:var(--muted)"><b>Phân loại có sẵn:</b></div>
+        <div id="variantPills" class="variant-pills"></div>
+        <div id="adCaptionBox" data-xai-ad-desc style="font-size:13px;color:#374151;background:#f8fafc;padding:10px 12px;border-radius:6px;border:1px solid #e5e7eb"></div>
+        <div class="buy-row">
+          <button class="btn-cart">🛒 Thêm Vào Giỏ Hàng</button>
+          <button class="btn-buy">Mua Ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="rev-section">
+      <h3 style="margin:0 0 12px">ĐÁNH GIÁ SẢN PHẨM (<span id="revSectionCount">0</span>)</h3>
+      <div id="revList" data-xai-reviews></div>
+    </div>
+  </div>
+
+  <script>
+    let allProducts = [];
+    let currentProd = null;
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderProduct(prod) {
+      currentProd = prod;
+      document.title = `${prod.product_name.slice(0, 50)} — Shop Demo`;
+      document.getElementById('subCatBadge').textContent = prod.sub_category;
+      document.getElementById('prodTitle').textContent = prod.product_name;
+      document.getElementById('prodRating').textContent = prod.avg_rating.toFixed(1);
+      document.getElementById('prodRevCount').textContent = `${prod.reviews.length} Đánh giá`;
+      document.getElementById('shopBadge').textContent = `Gian hàng #${prod.shop_id}`;
+      document.getElementById('adCaptionBox').textContent = prod.ad_caption || prod.ad_text || prod.product_name;
+
+      const mainImg = document.getElementById('mainAdImg');
+      mainImg.src = `/images/${encodeURI(prod.ad_images[0] || prod.thumb)}`;
+
+      const thumbs = document.getElementById('adThumbs');
+      thumbs.innerHTML = prod.ad_images
+        .map((p, i) => `<img src="/images/${encodeURI(p)}" class="${i === 0 ? 'sel' : ''}" data-src="/images/${encodeURI(p)}" />`)
+        .join('');
+      thumbs.querySelectorAll('img').forEach((im) => {
+        im.onclick = () => {
+          mainImg.src = im.dataset.src;
+          thumbs.querySelectorAll('img').forEach((x) => x.classList.remove('sel'));
+          im.classList.add('sel');
+        };
+      });
+
+      document.getElementById('variantPills').innerHTML = prod.variants
+        .map((v) => `<span class="v-pill">${esc(v)}</span>`)
+        .join('');
+
+      document.getElementById('revSectionCount').textContent = prod.reviews.length;
+      document.getElementById('revList').innerHTML = prod.reviews
+        .map(
+          (r, idx) => `
+          <div class="rev-item" data-xai-review data-xai-rev-rating="${r.rating}" data-xai-rev-variant="${esc(r.variant)}">
+            <div class="avatar">K${idx + 1}</div>
+            <div>
+              <div style="font-size:13px;font-weight:700">khach_hang_${esc(r.review_id.slice(-4))}</div>
+              <div class="rev-stars">${'★'.repeat(Math.max(1, Math.min(5, r.rating)))}${'☆'.repeat(Math.max(0, 5 - r.rating))}</div>
+              <div class="rev-meta">${r.comment_date ? new Date(r.comment_date).toLocaleDateString('vi-VN') : ''} | Phân loại hàng: ${esc(r.variant || 'Mặc định')}</div>
+              <div data-xai-rev-text style="font-size:14px;line-height:1.55">${esc(r.comment)}</div>
+              <div class="rev-photos">
+                ${(r.review_images || [r.primary_review_image])
+                  .filter(Boolean)
+                  .map((im) => `<img data-xai-rev-img src="/images/${encodeURI(im)}" loading="lazy" />`)
+                  .join('')}
+              </div>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('inlineResult').style.display = 'none';
+    }
+
+    async function runInlineDemoCheck() {
+      if (!currentProd) return;
+      const box = document.getElementById('inlineResult');
+      box.style.display = 'block';
+      box.innerHTML = '⏳ Đang gửi toàn bộ bình luận đang hiển thị trên trang tới <code>/api/analyze-batch</code>...';
+      const payload = {
+        product_name: document.querySelector('[data-xai-title]').textContent.trim(),
+        ad_text: document.querySelector('[data-xai-ad-desc]').textContent.trim(),
+        shop_rating: Number(document.querySelector('[data-xai-rating]').textContent.trim()),
+        reviews: Array.from(document.querySelectorAll('[data-xai-review]')).map((el) => ({
+          rating: Number(el.dataset.xaiRevRating || 5),
+          variant: el.dataset.xaiRevVariant || '',
+          comment: el.querySelector('[data-xai-rev-text]')?.textContent.trim() || '',
+          review_image_url: el.querySelector('[data-xai-rev-img]')?.src || '',
+        })),
+      };
+      const r = await fetch('/api/analyze-batch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const j = await r.json();
+      const rep = j.report;
+      const col = rep.tier === 'bad' ? '#b91c1c' : rep.tier === 'warn' ? '#b45309' : '#15803d';
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:800;font-size:15px;color:${col}">⚖️ Kết quả Kiểm định 1-Click: ${esc(rep.verdict_label)}</div>
+            <div style="font-size:13px;margin-top:4px"><b>Sao trên trang:</b> ⭐ ${rep.shop_rating}★ &nbsp;↔&nbsp; <b>Độ khớp quảng cáo AI:</b> <b style="color:${col}">${rep.trust_score}/100</b> (${rep.ok_count}/${rep.valid_count} khớp • ${rep.hidden_4_5_star_count} ca 4–5★ chê ngầm • ${rep.spam_count} spam đã lọc)</div>
+            <div style="font-size:13px;color:#334155;margin-top:4px">${esc(rep.summary)}</div>
+          </div>
+          <a href="/" style="background:#2563eb;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:700">🔬 Xem XAI chi tiết</a>
+        </div>
+        ${rep.advices.length ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:12.8px">${rep.advices.map((a) => `<li><b>${esc(a.title)}:</b> ${esc(a.detail)}</li>`).join('')}</ul>` : ''}
+      `;
+    }
+
+    async function init() {
+      const data = await fetch('/api/samples').then((r) => r.json());
+      const map = new Map();
+      for (const s of data.samples || []) {
+        if (!map.has(s.product_id)) {
+          map.set(s.product_id, {
+            product_id: s.product_id,
+            shop_id: s.shop_id,
+            sub_category: s.sub_category,
+            product_name: s.product_name,
+            ad_text: s.ad_text,
+            ad_caption: s.ad_visual_caption,
+            thumb: s.matched_ad_image,
+            ad_images: new Set(s.product_images || [s.matched_ad_image]),
+            variants: new Set(),
+            reviews: [],
+          });
+        }
+        const p = map.get(s.product_id);
+        for (const im of s.product_images || []) p.ad_images.add(im);
+        if (s.variant) p.variants.add(s.variant);
+        p.reviews.push(s);
+      }
+
+      allProducts = Array.from(map.values())
+        .map((p) => ({
+          ...p,
+          ad_images: Array.from(p.ad_images).filter(Boolean).slice(0, 8),
+          variants: Array.from(p.variants).slice(0, 10),
+          avg_rating: p.reviews.reduce((a, r) => a + Number(r.rating || 5), 0) / Math.max(1, p.reviews.length),
+          bad_cnt: p.reviews.filter((r) => r.gold_overall === 1).length,
+        }))
+        .sort((a, b) => b.bad_cnt - a.bad_cnt || b.reviews.length - a.reviews.length);
+
+      const sel = document.getElementById('prodSelect');
+      sel.innerHTML = allProducts
+        .map((p) => `<option value="${esc(p.product_id)}">[${p.bad_cnt} lệch / ${p.reviews.length} rev] ${esc(p.product_name.slice(0, 62))}</option>`)
+        .join('');
+
+      const pathPid = decodeURIComponent(location.pathname.replace(/^\/shop-preview\/?/, '')).trim();
+      const initial = allProducts.find((p) => p.product_id === pathPid) || allProducts[0];
+      if (initial) {
+        sel.value = initial.product_id;
+        renderProduct(initial);
+      }
+
+      sel.onchange = () => {
+        const chosen = allProducts.find((p) => p.product_id === sel.value);
+        if (chosen) {
+          history.replaceState(null, '', `/shop-preview/${encodeURIComponent(chosen.product_id)}`);
+          renderProduct(chosen);
+        }
+      };
+      document.getElementById('btnLocalCheck').onclick = runInlineDemoCheck;
+    }
+    init();
+  </script>
+</body>
+</html>

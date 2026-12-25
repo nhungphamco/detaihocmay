@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Kiểm định Nhất quán Quảng cáo ↔ Thực tế (XAI 1-Click)",
+  "version": "1.0.0",
+  "description": "Đọc trực tiếp trang sản phẩm đang mở (Shopee hoặc Shop Demo cục bộ), lọc spam nhận xu, bắt 4–5★ chê ngầm và tính Điểm Tin cậy Quảng cáo chỉ bằng 1 cú click.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "http://127.0.0.1:8770/*",
+    "http://localhost:8770/*",
+    "https://*.trycloudflare.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kiểm định độ khớp quảng cáo (1-Click)"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.shopee.vn/*",
+        "http://127.0.0.1:8770/shop-preview*",
+        "http://localhost:8770/shop-preview*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
